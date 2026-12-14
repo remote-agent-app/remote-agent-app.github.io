@@ -119,6 +119,19 @@ footer { max-width: 1100px; margin: 0 auto; padding: 30px 24px 50px; display: fl
   font-size: 14px; border-top: 1px solid var(--line); }
 footer span:first-child { display: flex; gap: 8px; align-items: center; font-weight: 600; color: var(--ink); }
 
+.fine { max-width: 34em; margin: 26px auto 0; font-size: 14.5px; color: var(--ink-2); }
+footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* privacy policy page */
+.legal { max-width: 760px; margin: 0 auto; padding: 130px 24px 80px; }
+.legal h1 { font-size: clamp(40px, 6vw, 64px); }
+.legal h2 { font-size: 28px; text-align: left; margin: 40px 0 10px; }
+.legal p, .legal li { color: var(--ink-2); }
+.legal ul { padding-left: 22px; display: grid; gap: 8px; }
+.legal b { color: var(--ink); }
+.legal a { color: var(--accent); text-decoration: underline; }
+.updated { margin-top: 10px; font-size: 14px; }
+
 /* gentle entrance */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
