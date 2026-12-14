@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remote Agent – your Mac, a sentence away</title>
+  <meta name="claude:search" content="Landing and download page for Remote Agent, an app that lets you ask your Mac for files from your phone by voice or text. Warm cream design with large serif headlines, parallax floating cards, a pinned scroll story and a feature grid. A product homepage similar to a modern app launch site.">
+  <meta name="description" content="Ask your Mac for any file from your phone, by voice or text. Print, email, sync your clipboard and share with nearby devices. The AI runs free and private on your own Mac.">
+  <meta name="theme-color" content="#F5F1E8">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <!-- soft colour fields that drift at different speeds while you scroll -->
+  <div class="atmos" aria-hidden="true">
+    <span class="blob b1" data-speed="-0.25"></span>
+    <span class="blob b2" data-speed="0.18"></span>
+    <span class="blob b3" data-speed="-0.12"></span>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#"><img src="icon.svg" alt="" width="26" height="26"> Remote Agent</a>
+    <nav>
+      <a href="#story">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a class="btn small" href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================================================ hero -->
+    <section class="hero">
+      <p class="eyebrow reveal">Free · Private · Runs on your own Mac</p>
+      <h1 class="headline">
+        <span class="w">Your</span> <span class="w">Mac,</span><br>
+        <em class="w">a sentence</em> <em class="w">away.</em>
+      </h1>
+      <p class="lead reveal">Left your laptop at home? Say <q>send me the signed lease</q> or
+        <q>print my boarding pass</q>. Your Mac finds it and does it, and you approve
+        anything that leaves.</p>
+      <div class="cta reveal">
+        <a class="btn big" href="#download">Get Remote Agent</a>
+        <a class="btn ghost big" href="#story">See how it works</a>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="phone" data-speed="0.06">
+          <div class="screen">
+            <div class="topbar"><span class="live"></span> My Mac <small>online</small></div>
+            <div class="bubble me">Send me the March electricity bill</div>
+            <div class="status"><span class="spin"></span> Looking in Documents…</div>
+            <div class="filecard"><span class="doc">PDF</span><div><b>electricity_march.pdf</b><small>212 KB</small></div><span class="open">Open</span></div>
+            <div class="bubble bot">Here it is. Total is ₹3,412.</div>
+            <div class="composer"><span class="mic"></span><span class="field">Tell your Mac what to do…</span></div>
+          </div>
+        </div>
+
+        <div class="float f1" data-speed="-0.22"><span class="ic">🖨️</span><div><b>Printed</b><small>boarding_pass.pdf</small></div></div>
+        <div class="float f2" data-speed="0.3"><span class="ic">📋</span><div><b>Copied to your Mac</b><small>Press ⌘V to paste</small></div></div>
+        <div class="float f3" data-speed="-0.12">
+          <b>Send this email?</b>
+          <small>To: accountant@example.com</small>
+          <small>📎 invoice_march.pdf</small>
+          <div class="row"><i>Deny</i><span>Approve</span></div>
+        </div>
+        <div class="float f4" data-speed="0.18">
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <small>“print my boarding pass”</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ marquee -->
+    <section class="marquee" aria-label="Things you can ask">
+      <div class="track">
+        <span>“Send me the signed lease”</span><span>“Print my boarding pass”</span>
+        <span>“Email the March invoice to my accountant”</span><span>“What's the total on the electricity bill?”</span>
+        <span>“Find my passport photo”</span><span>“Copy this link to my Mac”</span>
+        <span aria-hidden="true">“Send me the signed lease”</span><span aria-hidden="true">“Print my boarding pass”</span>
+        <span aria-hidden="true">“Email the March invoice to my accountant”</span><span aria-hidden="true">“What's the total on the electricity bill?”</span>
+        <span aria-hidden="true">“Find my passport photo”</span><span aria-hidden="true">“Copy this link to my Mac”</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ scroll story -->
+    <section class="story" id="story" data-step="0">
+      <div class="story-pin">
+        <div class="story-text">
+          <p class="eyebrow">How it works</p>
+          <ol class="steps">
+            <li class="step s0">
+              <span class="num">01</span>
+              <h2>Just ask.</h2>
+              <p>Tap the mic and talk, or type. Plain words, no folder names: “the lease I signed in March”.</p>
+            </li>
+            <li class="step s1">
+              <span class="num">02</span>
+              <h2>Your Mac looks.</h2>
+              <p>The AI on your Mac searches file names and what's inside PDFs and documents, in your Mac and iCloud folders.</p>
+            </li>
+            <li class="step s2">
+              <span class="num">03</span>
+              <h2>It's done.</h2>
+              <p>The file lands on your phone, or gets printed or emailed. Anything that goes to someone else waits for your Approve.</p>
+            </li>
+          </ol>
+          <div class="progress"><span></span></div>
+        </div>
+
+        <div class="story-visual" aria-hidden="true">
+          <div class="phone small">
+            <div class="screen">
+              <div class="topbar"><span class="live"></span> My Mac <small>online</small></div>
+              <div class="state st0">
+                <div class="listen">
+                  <div class="wave big"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <p>“Email the March invoice<br>to my accountant”</p>
+                </div>
+              </div>
+              <div class="state st1">
+                <div class="bubble me">Email the March invoice to my accountant</div>
+                <div class="search">
+                  <div class="hit"><span class="doc">PDF</span> invoice_feb.pdf</div>
+                  <div class="hit on"><span class="doc">PDF</span> invoice_march.pdf</div>
+                  <div class="hit"><span class="doc">DOC</span> march_notes.docx</div>
+                </div>
+              </div>
+              <div class="state st2">
+                <div class="approve">
+                  <b>Send this email?</b>
+                  <small>To: accountant@example.com</small>
+                  <small>📎 invoice_march.pdf</small>
+                  <div class="row"><i>Deny</i><span>Approve</span></div>
+                </div>
+                <div class="bubble bot">Sent ✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ features -->
+    <section class="features" id="features">
+      <header class="section-head reveal">
+        <p class="eyebrow">Everything it can do</p>
+        <h2>One app. <em>Your whole Mac.</em></h2>
+      </header>
+      <div class="bento">
+        <article class="card wide voice reveal">
+          <div class="card-art"><div class="wave big"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <h3>Talk instead of type</h3>
+          <p>Hold the mic, say what you need, and it sends when you stop talking.</p>
+        </article>
+        <article class="card print reveal">
+          <div class="card-art"><span class="emoji">🖨️</span></div>
+          <h3>Print from anywhere</h3>
+          <p>Any brand. If the Mac or printer is off, it waits and prints when it's back, then tells you.</p>
+        </article>
+        <article class="card clip reveal">
+          <div class="card-art"><span class="emoji">📋</span></div>
+          <h3>One clipboard</h3>
+          <p>Copy on your phone, paste on your Mac. And back again.</p>
+        </article>
+        <article class="card wide nearby reveal">
+          <div class="card-art radar"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="dot me">You</span><span class="dot peer">Priya</span></div>
+          <h3>Share with whoever's next to you</h3>
+          <p>Bring two phones close and both see “Share with Priya's phone?”. Nothing moves until you both tap Yes.</p>
+        </article>
+        <article class="card wide approve-card reveal">
+          <div class="card-art"><span class="emoji">✋</span></div>
+          <h3>You approve everything</h3>
+          <p>Every email and print shows you exactly what will happen first.</p>
+        </article>
+        <article class="card photos reveal">
+          <div class="card-art"><span class="emoji">🖼️</span></div>
+          <h3>Find any photo</h3>
+          <p>“My passport photo” opens Google Photos' own search, already filled in.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ privacy -->
+    <section class="privacy" id="privacy">
+      <div class="slide-word" data-xspeed="-0.35" aria-hidden="true">private · free · yours · private · free · yours ·</div>
+      <div class="privacy-inner">
+        <header class="section-head reveal">
+          <p class="eyebrow light">Privacy</p>
+          <h2>The AI lives <em>on your Mac.</em></h2>
+          <p class="lead">No account with an AI company, no subscription, and your files are never sent off
+            to be read by someone else's servers.</p>
+        </header>
+        <div class="stats">
+          <div class="stat reveal"><b>₹0</b><span>a month. The AI is free, forever.</span></div>
+          <div class="stat reveal"><b>Only</b><span>the folders you choose. Passwords and keys are always off-limits.</span></div>
+          <div class="stat reveal"><b>Your</b><span>devices only. New ones join with a one-time code.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ setup -->
+    <section class="setup">
+      <header class="section-head reveal">
+        <p class="eyebrow">Set up</p>
+        <h2>Ready in <em>two minutes.</em></h2>
+      </header>
+      <ol class="timeline">
+        <li class="reveal"><span>1</span><h3>Install on your Mac</h3><p>It runs quietly in the background and starts by itself.</p></li>
+        <li class="reveal"><span>2</span><h3>Install on your phone</h3><p>Enter the short code your Mac shows. That's the whole sign-up.</p></li>
+        <li class="reveal"><span>3</span><h3>Ask for anything</h3><p>From the next room or the next city.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============================================================ download -->
+    <section class="download" id="download">
+      <div class="download-card reveal">
+        <div class="glow" data-speed="-0.1" aria-hidden="true"></div>
+        <h2>Your Mac, <em>a sentence away.</em></h2>
+        <p>Install it on your Mac first, then on your phone.</p>
+        <!-- Replace each href with the real download link when published. -->
+        <div class="stores">
+          <a class="store" href="#download" data-platform="mac"><span>Download for</span>macOS</a>
+          <a class="store" href="#download" data-platform="android"><span>Get it for</span>Android</a>
+          <a class="store soon" href="#download" data-platform="ios"><span>Coming soon</span>iPhone</a>
+          <a class="store soon" href="#download" data-platform="windows"><span>Coming soon</span>Windows</a>
+        </div>
+        <p class="fine">Early access. Public downloads are coming soon.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="brand"><img src="icon.svg" alt="" width="20" height="20"> Remote Agent</span>
+    <span>© 2026</span>
+    <a href="#privacy">Privacy</a>
+  </footer>
+</body>
+</html>
