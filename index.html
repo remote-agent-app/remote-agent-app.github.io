@@ -19,8 +19,8 @@
   <meta name="description" content="Remote Agent: ask your Mac for any file from your phone, by voice or text. Print, email, find things on any page and open apps with one sentence. Free for Mac and Android. The AI runs privately on your own Mac.">
   <meta name="theme-color" content="#F5F1E8">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
   <!-- soft colour fields that drift at different speeds while you scroll -->
@@ -38,7 +38,7 @@
       <a href="#bubble">On your Mac</a>
       <a href="#install">Install guide</a>
       <a href="#faq">Questions</a>
-      <a class="btn small" href="#download">Download</a>
+      <a class="btn small primary" href="#download">Download</a>
     </nav>
   </header>
 
@@ -54,7 +54,7 @@
         <q>print my boarding pass</q>. Your Mac finds it and does it, and you approve
         anything that leaves.</p>
       <div class="cta reveal">
-        <a class="btn big" href="#download">Download free</a>
+        <a class="btn big primary" href="#download">Download free</a>
         <a class="btn ghost big" href="#story">See how it works</a>
       </div>
 
@@ -204,6 +204,30 @@
           Tap it, or hold it and talk. It works in any app and reads only what's on the screen you're using.
           It never records your screen.</p>
       </header>
+      <div class="panel-shot reveal" aria-label="The bubble's panel, with 15 buttons">
+        <div class="bubble-dot" aria-hidden="true"></div>
+        <div class="panel-mock">
+          <div class="pm-head"><b>Remote Agent</b><span>● Connected to your Mac</span></div>
+          <div class="pm-grid">
+            <div class="pt"><span>📅</span>Calendar</div>
+            <div class="pt"><span>✨</span>Ask</div>
+            <div class="pt"><span>🎯</span>Find on page</div>
+            <div class="pt"><span>↗️</span>Open</div>
+            <div class="pt"><span>🌐</span>Website</div>
+            <div class="pt"><span>✉️</span>Email</div>
+            <div class="pt"><span>🍳</span>Recipe</div>
+            <div class="pt"><span>📚</span>Study</div>
+            <div class="pt"><span>⏯️</span>Music</div>
+            <div class="pt"><span>🧠</span>Remember</div>
+            <div class="pt"><span>🔒</span>Locker</div>
+            <div class="pt"><span>🎙️</span>Hands-free</div>
+            <div class="pt"><span>⏰</span>Remind</div>
+            <div class="pt"><span>📋</span>To Mac</div>
+            <div class="pt"><span>📥</span>From Mac</div>
+          </div>
+          <div class="pm-chip">🍳 Search recipe for Dal Makhani</div>
+        </div>
+      </div>
       <div class="bento">
         <article class="card wide reveal">
           <div class="card-art"><div class="mini-page"><span></span><span></span><span class="target">Sign in</span><span></span></div></div>
@@ -212,7 +236,7 @@
             and the AI on your Mac works out what you meant even if the words are different.</p>
         </article>
         <article class="card reveal">
-          <div class="card-art"><div class="say">“open chrome and search trustner”</div></div>
+          <div class="card-art"><div class="say">“open chrome and search cricket scores”</div></div>
           <h3>Open anything</h3>
           <p>Opens apps and websites and searches them for you: Chrome, Safari, YouTube, Amazon, Spotify, Notes and more.</p>
         </article>
@@ -320,12 +344,19 @@
         <h2>Your Mac, <em>a sentence away.</em></h2>
         <p>Free. Install it on your Mac first (macOS 14 or later), then on your phone (Android 7 or later).</p>
         <div class="stores">
-          <a class="store" href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Mac.zip"><span>Download for</span>Mac</a>
-          <a class="store" href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Android.apk"><span>Download for</span>Android</a>
+          <a class="store" href="#install-mac"><span>Get it for</span>Mac</a>
+          <a class="store" href="#install-android"><span>Get it for</span>Android</a>
           <a class="store soon" href="#download" data-platform="ios"><span>Coming later</span>iPhone</a>
         </div>
-        <p class="fine">Not in the App Store or Google Play yet, so your Mac and phone will ask you to confirm the install.
-          <a href="#install">Here's exactly what to tap.</a></p>
+        <div class="promise">
+          <p><b>What it does:</b> runs a free AI on <i>your</i> Mac and lets <i>your</i> phone ask it for things, over your own Wi-Fi.</p>
+          <p><b>What it never does:</b> no account, no ads, no sign-in, no payments. It never asks for passwords, bank
+            details or OTPs, never sends your files to any company, and never controls anyone else's device.
+            <a href="privacy.html">Privacy policy</a></p>
+          <p class="fine">It isn't in the App Store or Google Play yet, so your Mac and phone show a warning before installing.
+            That's normal for apps from outside the stores. If you weren't expecting this app, or someone asked you to
+            install it, don't. The Google Play version is on its way.</p>
+        </div>
       </div>
     </section>
     <!-- ============================================================ install guide -->
@@ -337,14 +368,14 @@
       </header>
       <div class="guide-grid">
         <article class="guide-card reveal">
-          <h3><span class="os">🖥️</span> On your Mac</h3>
+          <h3 id="install-mac"><span class="os">🖥️</span> On your Mac</h3>
           <ol>
             <li><b>Download</b> <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Mac.zip">Remote-Agent-Mac.zip</a> and double-click it to unzip.
               You get a folder called <i>Remote Agent</i>.</li>
             <li>Double-click <b>Install Remote Agent.command</b>.</li>
-            <li>If macOS says it <i>can't check it for malicious software</i>: open <b>System Settings › Privacy &amp; Security</b>,
-              scroll down, click <b>Open Anyway</b>, then double-click the installer again. (This is because Remote Agent
-              isn't in the App Store, so Apple hasn't checked it.)</li>
+            <li>macOS will say it <i>can't check it for malicious software</i>, because Remote Agent isn't notarized by
+              Apple yet. If you trust it, open <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b>,
+              then double-click the installer again.</li>
             <li>A Terminal window walks you through 5 steps. If Apple's free developer tools are missing, a window asks to
               install them: click <b>Install</b>, wait, then run the installer again.</li>
             <li>It offers to download <b>Ollama</b>, the free AI, and its model (about 5 GB, once). Type <b>Y</b> and press Return.</li>
@@ -355,19 +386,20 @@
           </ol>
         </article>
         <article class="guide-card reveal">
-          <h3><span class="os">🤖</span> On your Android phone</h3>
+          <h3 id="install-android"><span class="os">🤖</span> On your Android phone</h3>
           <ol>
-            <li>On the phone, open this website and tap <b><a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Android.apk">Download for Android</a></b>.</li>
-            <li>Open the downloaded file. If the phone asks, allow your browser to install apps:
-              <b>Settings › Apps › Special app access › Install unknown apps</b>, then switch on your browser.</li>
-            <li>Tap <b>Install</b>, then <b>Open</b>.</li>
+            <li>On the phone, download <b><a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Android.apk">Remote-Agent-Android.apk</a></b>.
+              This is the website version: everything except reading the screen, so phones can install it from here.</li>
+            <li>Open the file and tap <b>Install</b>. Android first asks whether your browser may install apps, as it does
+              for every app from outside Google Play.</li>
+            <li>On a Samsung phone with <b>Auto Blocker</b> on, it won't install. Please don't turn Auto Blocker off for this:
+              wait for the Google Play version instead.</li>
             <li>Make sure the phone is on the <b>same Wi-Fi</b> as your Mac.</li>
             <li>Type the <b>server address</b> and <b>pairing code</b> your Mac showed. The code works for a few minutes. If it
               runs out, run the Mac installer again for a new one.</li>
             <li>Try it: tap the mic and say <i>“send me a photo from my Desktop”</i>.</li>
             <li>For the <b>floating bubble</b>: tap ⚙︎ › <b>Floating bubble</b> and allow <b>Display over other apps</b>.
-              For <i>Find on page</i>, go to <b>Settings › Accessibility</b> and switch on <b>Remote Agent</b>. If Android
-              says it's a restricted setting, open the app's <b>App info</b>, tap <b>⋮ › Allow restricted settings</b>, and try again.</li>
+              <i>Find on page</i> and <i>Ask about this screen</i> come with the Google Play version.</li>
           </ol>
           <h3 class="later"><span class="os">📱</span> iPhone</h3>
           <p>An iPhone app is coming later.</p>
@@ -406,10 +438,11 @@
         <details class="reveal"><summary>Does the bubble record my screen?</summary>
           <p>Never. It reads the text and buttons of the window you're using, like a screen reader does, only when you ask.
             It needs no Screen Recording permission.</p></details>
-        <details class="reveal"><summary>Why does the Android bubble need Accessibility?</summary>
-          <p>That's how Android lets an app read the buttons and text on screen, for <i>Find on page</i>,
-            <i>Ask about this screen</i>, <i>Save to Calendar</i> and typing searches for you. It reads only when you
-            use those, records nothing, and you can switch it off any time in Settings › Accessibility.</p></details>
+        <details class="reveal"><summary>Does the Android app use Accessibility?</summary>
+          <p>The version on this website doesn't. Scam apps misuse Accessibility, so phones rightly block downloaded apps
+            that ask for it. Only the Google Play version will use it, for <i>Find on page</i> and
+            <i>Ask about this screen</i>, after Google has reviewed it. It will read only when you use those, record
+            nothing, and you can switch it off any time.</p></details>
         <details class="reveal"><summary>Is the Locker safe?</summary>
           <p>It's encrypted with a key kept in your phone's secure hardware, and Android only lets the app use that key right
             after your fingerprint, face or PIN. It never leaves your phone, not even to your Mac.</p></details>
