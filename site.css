@@ -442,3 +442,14 @@ footer { padding-top: 50px; }
 }
 @media (prefers-reduced-motion: reduce) { .bubble-dot { animation: none; } }
 @media (max-width: 720px) { .bubble-dot { right: 4px; top: -14px; width: 38px; height: 38px; } }
+
+/* line icons (replace emoji) */
+svg.i { width: 1em; height: 1em; vertical-align: -0.14em; flex: none; }
+.card-art .emoji, .emoji { color: #1B1D24; }
+.card-art .emoji svg.i { width: 46px; height: 46px; }
+.float .ic { color: #1B1D24; }
+.float .ic svg.i { width: 22px; height: 22px; }
+.pt span svg.i { width: 20px; height: 20px; }
+.guide-card .os svg.i { width: 24px; height: 24px; vertical-align: -4px; }
+.pm-chip svg.i, .bubble svg.i { width: 15px; height: 15px; vertical-align: -2px; }
+small svg.i { width: 13px; height: 13px; vertical-align: -2px; }
