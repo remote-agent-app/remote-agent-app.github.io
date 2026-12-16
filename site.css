@@ -569,7 +569,7 @@ h1 em, h2 em, .headline em {
 
 /* download card: livelier glow that turns slowly, with text that stays readable on it */
 .download-card > p { color: var(--ink); }
-.download-card .fine, .fine { color: #3D3830; opacity: 1 !important; font-size: 14.5px; }
+.download-card .fine { color: #3D3830; opacity: 1 !important; font-size: 14.5px; }
 .download-card p b, .download-card p strong { color: var(--ink); }
 .store.soon { background: rgba(255, 255, 255, .55); color: #3D3830; box-shadow: inset 0 0 0 1.5px rgba(18, 16, 20, .18); }
 .glow { opacity: .95; animation: turn 28s linear infinite; }
@@ -580,3 +580,77 @@ h1 em, h2 em, .headline em {
 @media (prefers-reduced-motion: reduce) {
   .blob, .atmos::after, .glow, .privacy::before, .float, .live, h1 em, h2 em, .headline em, .btn::after { animation: none !important; }
 }
+
+
+/* ================================================================
+   Dusk tone (Dec 16): a medium violet-grey between light and dark,
+   with bright text for strong contrast. The phone mock, floating
+   chips and the download card stay light, like objects on a desk.
+   ================================================================ */
+:root {
+  --dusk: #464060;
+  --ink: #FFFFFF;
+  --ink-2: #E6E2F3;
+  --ink-3: #CCC6DF;
+  --line: rgba(255, 255, 255, .14);
+  --card: rgba(255, 255, 255, .06);
+  --paper: #F5F1E8;
+  --paper-2: rgba(255, 255, 255, .14);
+  --accent: #A3B1FF;
+  --accent-soft: rgba(163, 177, 255, .18);
+  --night: #16141F;
+  --flow: linear-gradient(100deg, #9DB0FF, #C9A7FF 30%, #FF9BCB 60%, #9DB0FF);
+}
+body { background: linear-gradient(180deg, #4D4766 0%, #464060 45%, #3F3A57 100%) fixed var(--dusk); color: var(--ink); }
+body::before { opacity: .18; mix-blend-mode: overlay; }
+.blob { opacity: .4; }
+.b3 { opacity: .3; }
+.atmos::after { opacity: .22; }
+.headline { text-shadow: none; }
+.eyebrow { color: #BAC3FF; }
+.lead, .step p, .card p, .guide-card p, .faq details p { color: var(--ink-2); }
+
+/* light objects keep their light colours */
+.phone, .float, .download-card {
+  --ink: #121014; --ink-2: #3D3830; --ink-3: #686153; --line: rgba(18, 16, 20, .14);
+  --card: #FBF9F4; --paper: #F5F1E8; --paper-2: #ECE5D6; --accent: #3046F2; --accent-soft: #E2E5FF;
+  --flow: linear-gradient(100deg, #3B3FD8, #6D28D9 30%, #C0267A 60%, #3B3FD8);
+  color: var(--ink);
+}
+
+/* nav */
+.nav.scrolled { background: rgba(44, 40, 60, .82); border-color: rgba(255, 255, 255, .12); box-shadow: 0 14px 36px -18px rgba(0, 0, 0, .6); }
+.nav nav a:not(.btn):hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+/* buttons */
+.btn.ghost { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .16); }
+
+/* quote strip */
+.marquee { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12); }
+
+/* feature cards: tinted glass on the dusk */
+.card, .guide-card { border-color: rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 24px 50px -30px rgba(0, 0, 0, .7); }
+.card { background: linear-gradient(160deg, var(--tint) 0%, rgba(255, 255, 255, .04) 75%); }
+.bento .card:nth-child(6n+1) { --tint: rgba(255, 159, 110, .26); }
+.bento .card:nth-child(6n+2) { --tint: rgba(159, 140, 255, .28); }
+.bento .card:nth-child(6n+3) { --tint: rgba(99, 210, 164, .24); }
+.bento .card:nth-child(6n+4) { --tint: rgba(110, 165, 255, .26); }
+.bento .card:nth-child(6n+5) { --tint: rgba(255, 210, 90, .22); }
+.bento .card:nth-child(6n)   { --tint: rgba(255, 130, 180, .26); }
+.card:hover { border-color: rgba(190, 180, 255, .45); box-shadow: 0 34px 70px -30px rgba(0, 0, 0, .75), 0 0 0 1px rgba(190, 180, 255, .2); }
+.card::after, .guide-card::after { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 180, 255, .18), transparent 60%); }
+.radar .me { background: #fff; color: #121014; }
+.radar .peer { background: #fff; color: #121014; border-color: transparent; }
+.say { background: #5B5BF7; color: #fff; }
+
+/* install guide and questions */
+.guide-card { background: rgba(255, 255, 255, .06); }
+.guide-card li::marker { color: #C4B5FD; }
+.guide-card a, .faq a { color: #C3CCFF; }
+.needs span { background: rgba(255, 255, 255, .1); color: #fff; }
+.faq details { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); }
+.faq details[open] { background: rgba(255, 255, 255, .1); }
+.fine { color: var(--ink-3); }
+.setup .fine a { color: #C3CCFF; }
+.legal a { color: #C3CCFF; }
