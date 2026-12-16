@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://remote-agent-app.github.io/sitemap.xml
+Sitemap: https://remoteagent.pages.dev/sitemap.xml
