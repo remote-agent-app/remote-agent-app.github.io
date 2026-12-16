@@ -102,3 +102,98 @@
     });
   }
 })();
+
+// Show Me demo: plays a short scene for each example. Purely an illustration.
+(() => {
+  const win = document.querySelector('.showme .win');
+  if (!win) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const body = win.querySelector('.win-body');
+  const ring = win.querySelector('.ring');
+  const svg = win.querySelector('.draw');
+  const said = document.getElementById('demo-said');
+  const answer = document.getElementById('demo-answer');
+  const title = document.getElementById('win-title');
+  const buttons = Array.from(document.querySelectorAll('.showme .try button'));
+  let timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, reduce ? 0 : ms));
+  const reset = () => {
+    timers.forEach(clearTimeout); timers = [];
+    win.className = 'win'; win.dataset.scene = 'idle';
+    svg.innerHTML = ''; title.textContent = 'Report.pages';
+  };
+  const ringOn = (el) => {
+    const b = body.getBoundingClientRect(), r = el.getBoundingClientRect();
+    Object.assign(ring.style, { left: `${r.left - b.left - 6}px`, top: `${r.top - b.top - 5}px`, width: `${r.width + 12}px`, height: `${r.height + 10}px` });
+    win.classList.add('ring-on');
+  };
+  const listen = (text, then) => {
+    win.classList.add('listening');
+    said.textContent = 'Listening…';
+    answer.textContent = '';
+    let i = 0;
+    const step = () => {
+      said.textContent = '“' + text.slice(0, ++i) + (i < text.length ? '' : '”');
+      if (i < text.length) later(28, step); else { win.classList.remove('listening'); later(250, then); }
+    };
+    later(350, step);
+  };
+  const shape = (d, color, delay, label, lx, ly) => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d); p.style.stroke = color; p.style.color = color;
+    svg.appendChild(p);
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = reduce ? 0 : len;
+    p.style.transition = 'stroke-dashoffset .9s cubic-bezier(.2,.7,.1,1), fill .4s .8s';
+    later(delay, () => { p.style.strokeDashoffset = 0; p.style.fill = color.replace(')', ', .16)').replace('rgb', 'rgba'); });
+    if (label) later(delay + 700, () => {
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', lx); t.setAttribute('y', ly); t.setAttribute('text-anchor', 'middle'); t.textContent = label;
+      svg.appendChild(t);
+    });
+  };
+  const scenes = {
+    pdf() {
+      listen('How do I save this as a PDF?', () => {
+        answer.textContent = 'First, open the File menu. I put a ring around it.';
+        ringOn(win.querySelector('.m-file'));
+        later(1600, () => { win.classList.add('menu-open'); answer.textContent = 'Then choose Export To.'; });
+        later(1950, () => ringOn(win.querySelector('.ex')));
+        later(3300, () => { win.classList.add('sub-open');
+          answer.innerHTML = 'And then PDF…<br><span class="yes">Click it?</span> Say yes and I will.'; });
+        later(3650, () => ringOn(win.querySelector('.pdf')));
+      });
+    },
+    triangle() {
+      listen('Draw a triangle', () => {
+        shape('M300 50 L410 240 L190 240 Z', 'rgb(79, 91, 255)', 0, 'triangle', 300, 275);
+        answer.textContent = 'Drawn on your screen. You can click right through it, and it fades away by itself.';
+      });
+    },
+    model() {
+      listen('Make a cylinder and a cube', () => {
+        win.dataset.scene = 'model';
+        answer.textContent = 'A cylinder and a cube in 3D. Drag to turn them, scroll to zoom.';
+      });
+    },
+    blender() {
+      listen('Open Blender and build them', () => {
+        title.textContent = 'Blender';
+        win.dataset.scene = 'blender';
+        answer.textContent = 'Blender is opening with a cylinder and a cube already built.';
+      });
+    },
+  };
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      reset();
+      buttons.forEach((x) => x.classList.toggle('on', x === b));
+      scenes[b.dataset.demo]();
+    });
+  }
+  // play the first example once the demo scrolls into view
+  const io = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { io.disconnect(); buttons[0].click(); }
+  }, { threshold: 0.5 });
+  io.observe(win);
+})();
