@@ -755,3 +755,96 @@ body::before { opacity: .18; mix-blend-mode: overlay; }
 .pm-more { display: flex; justify-content: space-between; margin: 8px 0; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.07); font: 600 12.5px var(--sans); color: rgba(255,255,255,.8); }
 .panel-mock .pt:nth-child(n) { background: rgba(255,255,255,.08); }
 .panel-mock .pm-chip { background: rgba(255,255,255,.06); color: rgba(255,255,255,.7); font-weight: 500; text-align: center; }
+
+/* ================================================================
+   Editorial (Dec 16): calmer, like a research company's site.
+   Warm ivory page, near-black ink, big serif headlines, plain black
+   pill buttons, flat white cards with hairline borders, more air.
+   Livermorium Blue is the one accent. Dark bands stay dark.
+   ================================================================ */
+:root {
+  --ink: #141413;
+  --ink-2: #3D3D3A;
+  --ink-3: #6F6E69;
+  --line: rgba(20, 20, 19, .12);
+  --paper: #FAF9F5;
+  --paper-2: #F0EEE6;
+  --card: #FFFFFF;
+  --accent: #3046F2;
+  --accent-soft: #E6E9FF;
+  --night: #141413;
+  --grad: linear-gradient(135deg, #3046F2, #3046F2);
+  --flow: none;
+}
+body { background: var(--paper); color: var(--ink); }
+body::before { opacity: .12; mix-blend-mode: multiply; }
+.blob, .atmos::after { opacity: .10 !important; animation: none !important; }
+
+/* type: serif headlines, accent words in plain italic blue */
+h1, h2, .headline { color: var(--ink); text-shadow: none; letter-spacing: -.025em; }
+h1 em, h2 em, .headline em { background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: var(--accent); animation: none; }
+.privacy h2 em, .setup h2 em, .download h2 em { background: none; color: #AAB4FF; }
+.eyebrow { color: var(--ink-3); }
+.eyebrow.light, .setup .section-head .eyebrow { color: rgba(250, 249, 245, .6); }
+.lead, .step p, .card p, .guide-card p, .faq details p { color: var(--ink-2); }
+.hero { padding-top: 170px; }
+.features { padding-top: 120px; padding-bottom: 120px; }
+
+/* nav: ivory glass once you scroll */
+.nav.scrolled { background: rgba(250, 249, 245, .88); border-color: var(--line); box-shadow: 0 10px 30px -20px rgba(20, 20, 19, .35); }
+.nav nav a:not(.btn) { color: var(--ink-2); }
+.nav nav a:not(.btn):hover { background: rgba(20, 20, 19, .06); color: var(--ink); }
+
+/* buttons: solid ink pills, no glow */
+.btn:not(.ghost), .btn.primary, .cta .primary, a.primary { background: var(--ink); color: var(--paper);
+  box-shadow: none; border: 0; }
+.btn:not(.ghost)::after { display: none; }
+.btn:not(.ghost):hover { background: #2B2B29; box-shadow: 0 10px 24px -14px rgba(20, 20, 19, .6); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(20, 20, 19, .3); }
+.btn.ghost:hover { background: rgba(20, 20, 19, .05); }
+.privacy .btn.ghost, .setup .btn.ghost { color: var(--paper); box-shadow: inset 0 0 0 1.5px rgba(250, 249, 245, .35); }
+
+/* cards: flat white, hairline border, a soft tint in the art only */
+.card, .guide-card { background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, .04); }
+.card:hover { border-color: rgba(48, 70, 242, .35); box-shadow: 0 24px 48px -32px rgba(20, 20, 19, .35); transform: translateY(-2px); }
+.card::after, .guide-card::after { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(48, 70, 242, .06), transparent 60%); }
+.card-art .emoji { background: var(--paper-2); color: var(--ink); box-shadow: none; }
+.bento .card:nth-child(6n+1) .card-art .emoji { background: #F6E7DD; }
+.bento .card:nth-child(6n+2) .card-art .emoji { background: #E8E9F8; }
+.bento .card:nth-child(6n+3) .card-art .emoji { background: #E2EFE7; }
+.bento .card:nth-child(6n+4) .card-art .emoji { background: #E3ECF7; }
+.bento .card:nth-child(6n+5) .card-art .emoji { background: #F4EDD9; }
+.bento .card:nth-child(6n)   .card-art .emoji { background: #F3E4EA; }
+.say { background: var(--accent); color: #fff; }
+.marquee { background: var(--card); border-color: var(--line); }
+.track span { color: var(--ink-3); } .track span:nth-child(odd) { color: var(--ink); }
+
+/* install guide, questions, links */
+.guide-card { background: var(--card); }
+.guide-card li::marker { color: var(--accent); }
+.guide-card a, .faq a, .legal a { color: var(--accent); }
+.needs span { background: var(--paper-2); color: var(--ink); }
+.faq details { background: var(--card); border-color: var(--line); }
+.faq details[open] { background: var(--card); }
+.fine { color: var(--ink-3); }
+.setup .fine a { color: #AAB4FF; }
+
+/* dark bands: plain ink, a faint blue light */
+.privacy, .setup, .download { background-color: var(--night); color: var(--paper); }
+.privacy::before { opacity: .45; }
+.stat, .timeline li { background: rgba(250, 249, 245, .04); border-color: rgba(250, 249, 245, .12); }
+.stat b { background: none; color: var(--paper); -webkit-background-clip: border-box; background-clip: border-box; }
+.timeline span { background: var(--accent); box-shadow: none; }
+.download-card { background: var(--paper); }
+.download-card .glow { opacity: .28; }
+.store { background: var(--ink); }
+
+/* small Show Me and demo bits that used the old gradient */
+.tag-new, .mp-answer .yes, .try button.on, .how3 .n { background: var(--accent); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+.privacy h2, .privacy .headline { color: var(--paper); }
+.setup .section-head .eyebrow { color: var(--ink-3); }
+.setup .fine a { color: var(--accent); }
