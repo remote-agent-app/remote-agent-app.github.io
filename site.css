@@ -67,7 +67,7 @@ body::before {
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
 .brand img { border-radius: 7px; }
 .brand-name { display: flex; flex-direction: column; line-height: 1.05; }
-.by-alturic { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 12.5px; letter-spacing: 0; color: inherit; opacity: .72; }
+.by-livermorium { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 12.5px; letter-spacing: 0; color: inherit; opacity: .72; }
 footer .made-by { display: inline-flex; align-items: center; gap: 8px; }
 footer .made-by img { border-radius: 4px; }
 .nav nav { display: flex; align-items: center; gap: 6px; }
