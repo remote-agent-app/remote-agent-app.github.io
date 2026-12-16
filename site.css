@@ -453,3 +453,130 @@ svg.i { width: 1em; height: 1em; vertical-align: -0.14em; flex: none; }
 .guide-card .os svg.i { width: 24px; height: 24px; vertical-align: -4px; }
 .pm-chip svg.i, .bubble svg.i { width: 15px; height: 15px; vertical-align: -2px; }
 small svg.i { width: 13px; height: 13px; vertical-align: -2px; }
+
+/* ================================================================
+   More contrast, more life (Dec 16)
+   Deeper text, richer colour fields that slowly move, a gradient that
+   flows through the headline, glowing buttons, a light that follows the
+   pointer on cards. Everything moving stops under Reduce Motion.
+   ================================================================ */
+:root {
+  --ink: #121014;
+  --ink-2: #3D3830;
+  --ink-3: #686153;
+  --line: rgba(18, 16, 20, .14);
+  --peach: #FF9F6E;
+  --lilac: #9F8CFF;
+  --mint: #63D2A4;
+  --night: #0D0C12;
+  --flow: linear-gradient(100deg, #3B3FD8, #6D28D9 30%, #C0267A 60%, #3B3FD8);
+}
+body { background: #F3EEE3; }
+
+/* colour fields: stronger, and they breathe and wander */
+.blob { opacity: .72; filter: blur(80px); }
+.b1 { animation: wander1 22s ease-in-out infinite alternate; }
+.b2 { animation: wander2 26s ease-in-out infinite alternate; }
+.b3 { opacity: .7; animation: wander3 30s ease-in-out infinite alternate; }
+.atmos::after {
+  content: ""; position: absolute; width: 34vw; height: 34vw; right: 18vw; top: -8vw; border-radius: 50%;
+  background: #F472B6; opacity: .45; filter: blur(90px); animation: wander2 34s ease-in-out infinite alternate-reverse;
+}
+@keyframes wander1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6vw, 4vh) scale(1.12); } 100% { transform: translate(-3vw, 10vh) scale(.94); } }
+@keyframes wander2 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-7vw, 6vh) scale(1.15); } 100% { transform: translate(4vw, -4vh) scale(.92); } }
+@keyframes wander3 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-10vw, -8vh) scale(1.2); } }
+
+/* headline: deeper ink, and the accent words carry a slowly flowing gradient */
+.headline { color: var(--ink); text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+h1 em, h2 em, .headline em {
+  background: var(--flow); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: flow 9s linear infinite;
+  text-shadow: none; padding-right: .06em; /* keeps the italic's last letter from being clipped */
+}
+.privacy h2 em, .setup h2 em {
+  background: linear-gradient(100deg, #A5B4FC, #C4B5FD 35%, #F9A8D4 65%, #A5B4FC); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@keyframes flow { to { background-position: -220% 0; } }
+.eyebrow { color: #4F46E5; }
+.eyebrow.light, .setup .section-head .eyebrow { color: #A5B4FC; }
+.lead { color: var(--ink-2); }
+
+/* buttons: the dark ones become glowing gradient pills with a light sweep */
+.btn:not(.ghost) {
+  background: linear-gradient(120deg, #4F5BFF, #8B5CF6 55%, #EC4899); color: #fff;
+  box-shadow: 0 10px 26px -10px rgba(99, 70, 242, .75), inset 0 1px 0 rgba(255, 255, 255, .25);
+  position: relative; overflow: hidden; isolation: isolate;
+}
+.btn:not(.ghost)::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
+  transform: translateX(-120%); animation: sheen 4.2s ease-in-out infinite 1.2s;
+}
+.btn:not(.ghost):hover { box-shadow: 0 18px 36px -12px rgba(139, 92, 246, .8), inset 0 1px 0 rgba(255, 255, 255, .3); }
+.btn.ghost { box-shadow: inset 0 0 0 1.5px rgba(18, 16, 20, .28); color: var(--ink); background: rgba(255, 255, 255, .35); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .7); }
+@keyframes sheen { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+
+/* nav: a firmer glass bar once you scroll */
+.nav.scrolled { background: rgba(255, 253, 248, .82); border-color: rgba(18, 16, 20, .12); box-shadow: 0 14px 36px -18px rgba(18, 16, 20, .45); }
+.nav nav a:not(.btn) { color: var(--ink-2); }
+
+/* phone mock and floating cards: crisper edges, deeper shadows */
+.phone { box-shadow: 0 50px 90px -40px rgba(30, 20, 60, .55), 0 0 0 1px rgba(18, 16, 20, .08); }
+.float { box-shadow: 0 22px 44px -22px rgba(30, 20, 60, .45); border: 1px solid rgba(18, 16, 20, .08); }
+.f1 { animation: bob 6s ease-in-out infinite; }
+.f2 { animation: bob 7s ease-in-out infinite -2s; }
+.f3 { animation: bob 8s ease-in-out infinite -4s; }
+.f4 { animation: bob 6.5s ease-in-out infinite -1s; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.live { animation: livepulse 2s ease-out infinite; }
+@keyframes livepulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); } 100% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } }
+
+/* quote strip: bolder */
+.marquee { background: rgba(255, 255, 255, .55); border-color: rgba(18, 16, 20, .12); }
+.track span { color: var(--ink-3); }
+.track span:nth-child(odd) { color: var(--ink); }
+
+/* feature cards and guide cards: clear edges, a coloured lift and a light under the pointer */
+.card, .guide-card {
+  border: 1px solid rgba(18, 16, 20, .1);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 18px 40px -30px rgba(30, 20, 60, .45);
+  position: relative; overflow: hidden;
+}
+.card::after, .guide-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(139, 92, 246, .16), transparent 60%);
+}
+.card:hover::after, .guide-card:hover::after { opacity: 1; }
+.card:hover { box-shadow: 0 34px 70px -34px rgba(79, 70, 229, .55); border-color: rgba(99, 102, 241, .35); }
+.guide-card { background: rgba(255, 255, 255, .78); }
+.guide-card ol { color: var(--ink-2); }
+.guide-card li::marker { color: #6D28D9; }
+
+/* dark sections: a little colour glowing in from the edges */
+.privacy, .setup, .download { background-color: var(--night); }
+.privacy::before {
+  content: ""; position: absolute; inset: -20% -10% auto; height: 70%; pointer-events: none;
+  background: radial-gradient(40% 50% at 20% 30%, rgba(79, 91, 255, .32), transparent 70%), radial-gradient(35% 45% at 85% 20%, rgba(236, 72, 153, .22), transparent 70%);
+  animation: wander3 24s ease-in-out infinite alternate;
+}
+.stat { border-color: rgba(165, 180, 252, .2); background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); }
+.stat b { background: linear-gradient(120deg, #fff, #C7D2FE); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.timeline li { border-color: rgba(165, 180, 252, .18); background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); }
+.timeline span { background: linear-gradient(135deg, #818CF8, #C084FC); color: #fff; box-shadow: 0 0 0 6px rgba(129, 140, 248, .15); }
+
+/* download card: livelier glow that turns slowly, with text that stays readable on it */
+.download-card > p { color: var(--ink); }
+.download-card .fine, .fine { color: #3D3830; opacity: 1 !important; font-size: 14.5px; }
+.download-card p b, .download-card p strong { color: var(--ink); }
+.store.soon { background: rgba(255, 255, 255, .55); color: #3D3830; box-shadow: inset 0 0 0 1.5px rgba(18, 16, 20, .18); }
+.glow { opacity: .95; animation: turn 28s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.store { background: #121014; box-shadow: 0 12px 26px -14px rgba(18, 16, 20, .8); }
+.store:hover { box-shadow: 0 18px 34px -14px rgba(79, 70, 229, .7); }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .atmos::after, .glow, .privacy::before, .float, .live, h1 em, h2 em, .headline em, .btn::after { animation: none !important; }
+}

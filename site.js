@@ -64,6 +64,17 @@
   addEventListener('resize', onScroll);
   frame();
 
+  // a soft light follows the pointer across cards
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    for (const el of $$('.card, .guide-card')) {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    }
+  }
+
   // feature cards lean slightly toward the pointer
   if (!reduce && matchMedia('(hover: hover)').matches) {
     for (const card of $$('.card')) {
