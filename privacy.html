@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#464060">
   <link rel="canonical" href="https://remote-agent-app.github.io/privacy.html">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=8">
+  <link rel="stylesheet" href="site.css?v=9">
 </head>
 <body>
   <header class="nav scrolled">
@@ -29,9 +29,14 @@
       <li><b>Your files.</b> The Remote Agent helper searches only the folders you allow on your Mac. Files go
         straight from your Mac to your phone through the small server that runs on your Mac.</li>
       <li><b>Your requests.</b> Messages you type or say are answered by a free AI model (Ollama) that runs on your
-        Mac. They are not sent to an AI company.</li>
+        Mac. They are not sent to an AI company. When a question needs current facts, only the search words go to
+        DuckDuckGo, or only the place name to Open-Meteo for weather; never your files, chats or memories.</li>
+      <li><b>Your chats.</b> The conversation log in the Mac bubble is kept on your Mac only. You can start a new chat or
+        delete them all at any time.</li>
       <li><b>Your voice.</b> Speech is turned into text on the device (Android's or Apple's on-device recognition).
-        The microphone is on only while you press Talk or hold the bubble, and turns off when you stop. Audio is not recorded or stored.</li>
+        The microphone is on while you talk to Remote Agent, and turns off when you say “stop” or the conversation goes quiet.
+        If you switch on <i>Hey Nova</i> (off unless you turn it on), the Mac listens for the assistant's name and turns
+        the sound into words on the Mac itself; they are thrown away straight after. Audio is never recorded or stored.</li>
       <li><b>Your screen.</b> The Mac bubble never records your screen. When you click it, it reads the text of the
         window you're using (or text you selected or copied), only to find dates, answer your question or fill in
         what you asked for. That text is not saved.</li>
