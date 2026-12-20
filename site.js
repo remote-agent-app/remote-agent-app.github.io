@@ -197,3 +197,79 @@
   }, { threshold: 0.5 });
   io.observe(win);
 })();
+
+// Motion, round 2: a scroll line, the hero phone playing its conversation, cards arriving in turn,
+// and buttons that lean toward the pointer. Skipped for reduced motion.
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (reduce) return;
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  // a thin line along the top shows how far down the page you are
+  const line = document.createElement('div');
+  line.className = 'scroll-line';
+  line.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(line);
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    line.style.setProperty('--sp', max > 0 ? (scrollY / max).toFixed(4) : 0);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+
+  // cards in a row arrive one after another
+  for (const grid of new Set($$('.card.reveal').map((c) => c.parentElement))) {
+    $$(':scope > .reveal', grid).forEach((c, i) => { c.style.transitionDelay = `${Math.min(i, 6) * 0.08}s`; });
+  }
+
+  // the phone in the hero plays the conversation: you type, it looks, the file arrives, it answers
+  const screen = document.querySelector('.hero .screen');
+  if (screen) {
+    const me = screen.querySelector('.bubble.me');
+    const steps = [me, screen.querySelector('.status'), screen.querySelector('.filecard'), screen.querySelector('.bubble.bot')];
+    if (steps.every(Boolean)) {
+      const said = me.textContent;
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      let visible = true;
+      new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(screen);
+      screen.classList.add('demo');
+      const play = async () => {
+        for (;;) {
+          while (!visible || document.hidden) await wait(400);
+          screen.classList.toggle('fade', false);
+          me.textContent = '';
+          const caret = document.createElement('span');
+          caret.className = 'caret';
+          me.append(caret);
+          me.classList.add('on');
+          for (const ch of said) { caret.before(ch); await wait(38 + Math.random() * 40); }
+          caret.replaceWith('');
+          await wait(450);
+          steps[1].classList.add('on'); await wait(1300);
+          steps[2].classList.add('on'); await wait(800);
+          steps[3].classList.add('on'); await wait(4200);
+          screen.classList.add('fade'); await wait(600);
+          steps.forEach((s) => s.classList.toggle('on', false));
+          await wait(500);
+        }
+      };
+      setTimeout(play, 900);
+    }
+  }
+
+  // buttons lean gently toward the pointer
+  if (fine) {
+    for (const b of $$('.btn.big, .btn.primary')) {
+      b.classList.add('magnetic');
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.22, y = (e.clientY - r.top - r.height / 2) * 0.3;
+        b.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    }
+  }
+})();

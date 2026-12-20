@@ -1,6 +1,6 @@
 # Remote Agent
 
-**Remote Agent** is a free app for controlling your Mac from your phone. Ask for any file in plain
+**Remote Agent** is an app for controlling your Mac from your phone. Ask for any file in plain
 words, then send it, email it or print it. It also has a floating assistant bubble on the Mac.
 Private by design: the AI runs on your own Mac.
 

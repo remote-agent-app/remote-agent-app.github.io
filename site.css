@@ -67,7 +67,7 @@ body::before {
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
 .brand img { border-radius: 7px; }
 .brand-name { display: flex; flex-direction: column; line-height: 1.05; }
-.by-livermorium { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 12.5px; letter-spacing: 0; color: inherit; opacity: .72; }
+.by-benevolic { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 12.5px; letter-spacing: 0; color: inherit; opacity: .72; }
 footer .made-by { display: inline-flex; align-items: center; gap: 8px; }
 footer .made-by img { border-radius: 4px; }
 .nav nav { display: flex; align-items: center; gap: 6px; }
@@ -760,7 +760,7 @@ body::before { opacity: .18; mix-blend-mode: overlay; }
    Editorial (Dec 16): calmer, like a research company's site.
    Warm ivory page, near-black ink, big serif headlines, plain black
    pill buttons, flat white cards with hairline borders, more air.
-   Livermorium Blue is the one accent. Dark bands stay dark.
+   Benevolic Blue is the one accent. Dark bands stay dark.
    ================================================================ */
 :root {
   --ink: #141413;
@@ -848,3 +848,59 @@ h1 em, h2 em, .headline em { background: none; -webkit-background-clip: border-b
 .privacy h2, .privacy .headline { color: var(--paper); }
 .setup .section-head .eyebrow { color: var(--ink-3); }
 .setup .fine a { color: var(--accent); }
+
+/* ------------------------------------------------------------ phones: no sideways wobble, easy taps */
+html, body { overflow-x: clip; }
+@media (max-width: 600px) {
+  .nav .btn.small { padding: 11px 18px; }
+  .brand { min-height: 44px; }
+  footer { flex-wrap: wrap; gap: 6px 18px; padding-bottom: calc(40px + env(safe-area-inset-bottom)); text-align: center; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  a[href="#install"], a[href$="privacy.html"], a[href$=".zip"], a[href$=".exe"], a[href$=".apk"], a[href*="ollama.com"] { display: inline-block; padding: 10px 0; }
+  .cta .btn { flex: 1 1 100%; justify-content: center; }
+  input, select, textarea { font-size: 16px; }
+}
+@media (max-width: 380px) {
+  .headline { font-size: 48px; }
+  .by-benevolic { display: none; }
+}
+/* phones: the headline and the first buttons show straight away, never a blank first screen */
+@media (max-width: 600px) {
+  .headline .w, .hero .reveal { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- motion, round 2: the hero phone plays the conversation, a scroll line, magnetic buttons ---------- */
+.scroll-line { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none;
+  background: linear-gradient(90deg, #3046F2, #8b5cf6, #ec6aa8); transform-origin: left; transform: scaleX(var(--sp, 0)); }
+.headline em { background: linear-gradient(100deg, var(--accent) 0%, var(--accent) 40%, #8b5cf6 50%, #ec6aa8 56%, var(--accent) 66%, var(--accent) 100%);
+  background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 7s ease-in-out 1.6s infinite; }
+@keyframes shimmer { 0%, 30% { background-position: 100% 0; } 70%, 100% { background-position: 0 0; } }
+
+.screen.demo > .bubble, .screen.demo > .status, .screen.demo > .filecard { opacity: 0; transform: translateY(10px) scale(.97);
+  transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.screen.demo > .on { opacity: 1; transform: none; }
+.screen.demo.fade > .bubble, .screen.demo.fade > .status, .screen.demo.fade > .filecard { opacity: 0; transform: translateY(-6px); }
+.screen.demo .bubble.me .caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: currentColor; animation: blink .8s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.screen.demo .filecard.on { animation: pop .5s var(--ease); }
+@keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+.btn.magnetic { transition: translate .25s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line { display: none; }
+  .headline em { animation: none; background: none; color: var(--accent); }
+}
+
+/* colour card */
+.colour-demo { position: relative; width: 150px; height: 110px; margin-right: 70px; border-radius: 14px; background: linear-gradient(135deg, #2A9D8F, #1f7a6f); }
+.colour-demo .cring { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0,0,0,.15); }
+.colour-demo .cchip { position: absolute; left: 96px; bottom: -14px; display: flex; align-items: center; gap: 8px; background: #fff; color: #16161a; padding: 8px 12px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); font-size: 13px; white-space: nowrap; }
+.colour-demo .cchip i { width: 18px; height: 18px; border-radius: 5px; background: #2A9D8F; }
+.colour-demo .cchip small { color: #6b6b73; font-family: ui-monospace, Menlo, monospace; }
+.card .note { display: block; margin-top: 8px; font-size: 13px; color: var(--muted, #6b6b73); }
+@media (prefers-reduced-motion: no-preference) {
+  .colour-demo .cring { animation: cringpulse 2.4s ease-in-out infinite; }
+  @keyframes cringpulse { 50% { transform: scale(1.12); } }
+}
