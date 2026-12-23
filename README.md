@@ -1,7 +1,7 @@
 # Remote Agent
 
 **Remote Agent** is an app for controlling your Mac from your phone. Ask for any file in plain
-words, then send it, email it or print it. It also has a floating assistant bubble on the Mac.
+words, then send it, email it or print it. It also has Perch, an assistant at the top of the Mac's screen.
 Private by design: the AI runs on your own Mac.
 
 **Website and downloads:** https://remote-agent-app.github.io/

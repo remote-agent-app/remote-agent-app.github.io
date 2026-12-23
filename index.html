@@ -17,296 +17,544 @@
   <meta property="og:image" content="https://remoteagent.pages.dev/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Remote Agent", "alternateName": ["RemoteAgent", "Remote Agent app", "Remote Agent by Benevolic", "Benevolic Remote Agent"], "url": "https://remoteagent.pages.dev/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14+, Windows 10+, Android 7+", "description": "Remote Agent lets you ask your Mac for any file from your phone, then send, email or print it. A simple, private AI assistant.", "downloadUrl": ["https://remoteagent.pages.dev/#download"], "image": "https://remoteagent.pages.dev/og.png", "publisher": {"@type": "Organization", "@id": "https://benevolic.pages.dev/#org", "name": "Benevolic", "url": "https://benevolic.pages.dev/", "logo": "https://benevolic.pages.dev/logo.png"}, "author": {"@id": "https://benevolic.pages.dev/#org"}}</script>
-  <meta name="claude:search" content="Landing and download page for Remote Agent: ask your Mac for files from your phone, plus a floating assistant bubble on the Mac (Find on page, Open, Save to Calendar). Warm cream design with serif headlines, parallax cards, a pinned scroll story, feature grids, an install guide and FAQ.">
+  <meta name="claude:search" content="Landing and download page for Remote Agent: ask your Mac for files from your phone, plus Perch, an assistant in the Mac's notch (Find on page, Open, Save to Calendar). Warm cream design with serif headlines, parallax cards, a pinned scroll story, feature grids, an install guide and FAQ.">
   <meta name="description" content="Remote Agent: ask your Mac for any file from your phone, by voice or text. Print, email, find things on any page and open apps with one sentence. For Mac, Windows and Android.">
-  <meta name="theme-color" content="#464060">
+  <meta name="theme-color" content="#FAF9F5">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="ra.css?v=1">
-  <script src="ra.js?v=1" defer></script>
+  <link rel="stylesheet" href="site.css?v=20">
+  <script src="site.js?v=10" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="shell">
-    <a class="logo" href="#top" aria-label="Remote Agent home"><span class="sigil"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span>REMOTE AGENT <small>by Benevolic</small></a>
-    <nav class="links" aria-label="Main">
-      <a href="#how" class="hide-md">How it works</a>
-      <a href="#computer">Features</a>
-      <a href="#showme" class="hide-md">Show Me</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#faq" class="hide-md">FAQ</a>
-      <a class="pill" href="#download">Install <span aria-hidden="true">↗</span></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/></symbol><symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.6 1.9 1.9.6-1.9.6L19 20l-.6-1.9-1.9-.6 1.9-.6z"/></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1-3 3.5-3 7v3h3"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-playpause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l8 7-8 7z"/><path d="M16 5v14M20 5v14"/></symbol><symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/><circle cx="12" cy="12" r="6.5"/></symbol></svg>
+  <!-- soft colour fields that drift at different speeds while you scroll -->
+  <div class="atmos" aria-hidden="true">
+    <span class="blob b1" data-speed="-0.25"></span>
+    <span class="blob b2" data-speed="0.18"></span>
+    <span class="blob b3" data-speed="-0.12"></span>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#"><img src="icon.svg" alt="" width="26" height="26"><span class="brand-name">Remote Agent<span class="by-benevolic">by Benevolic</span></span></a>
+    <nav>
+      <a href="#showme">Show Me</a>
+      <a href="#story">How it works</a>
+      <a class="keep" href="features.html">Features</a>
+      <a href="#bubble">On your Mac</a>
+      <a href="#install">Install guide</a>
+      <a href="#faq">Questions</a>
+      <a class="btn small primary" href="#download">Download</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main id="main">
-<section class="shell hero" id="top">
-  <div class="index"><b>Remote Agent</b><span>Mac · Windows · Android</span><span>Version 1.1 · Free</span></div>
-  <div class="hero-grid">
-    <div>
-      <h1>Your computer.<br><span class="outline">A sentence away.</span></h1>
-      <p class="lede">Ask in plain words, typed or spoken: <q>send me the lease I signed in March</q>. Remote Agent finds it on your computer and sends, prints or emails it. Its AI runs on your own computer, and it asks before anything leaves it.</p>
-      <div class="buttons">
-        <a class="arrowbtn js-get" href="#download" data-mac data-win data-android>Get Remote Agent <span aria-hidden="true">↗</span></a>
-        <a class="quiet" href="#how">See how it works ↓</a>
+  <main>
+    <!-- ============================================================ hero -->
+    <section class="hero">
+      <p class="eyebrow reveal">Simple · Private · Asks before it acts</p>
+      <h1 class="headline">
+        <span class="w">Your</span> <span class="w">Mac,</span><br>
+        <em class="w">a sentence</em> <em class="w">away.</em>
+      </h1>
+      <p class="lead reveal">Left your laptop at home? Say <q>send me the signed lease</q> or
+        <q>print my boarding pass</q>. Your Mac finds it and does it, and you approve
+        anything that leaves.</p>
+      <div class="cta reveal">
+        <a class="btn big primary" href="#download">Download</a>
+        <a class="btn ghost big" href="#story">See how it works</a>
       </div>
-      <div class="platforms">
-        <span>Download:</span>
-        <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Mac.zip">Mac</a>
-        <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Windows-Setup.exe">Windows</a>
-        <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Android.apk">Android</a>
-        <a href="#install">Install guide</a>
+
+      <div class="stage" aria-hidden="true">
+        <div class="phone" data-speed="0.06">
+          <div class="screen">
+            <div class="topbar"><span class="live"></span> My Mac <small>online</small></div>
+            <div class="bubble me">Send me the March electricity bill</div>
+            <div class="status"><span class="spin"></span> Looking in Documents…</div>
+            <div class="filecard"><span class="doc">PDF</span><div><b>electricity_march.pdf</b><small>212 KB</small></div><span class="open">Open</span></div>
+            <div class="bubble bot">Here it is. Total is ₹3,412.</div>
+            <div class="composer"><span class="mic"></span><span class="field">Tell your Mac what to do…</span></div>
+          </div>
+        </div>
+
+        <div class="float f1" data-speed="-0.22"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg></span><div><b>Printed</b><small>boarding_pass.pdf</small></div></div>
+        <div class="float f2" data-speed="0.3"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></span><div><b>Copied to your Mac</b><small>Press ⌘V to paste</small></div></div>
+        <div class="float f3" data-speed="-0.12">
+          <b>Send this email?</b>
+          <small>To: accountant@example.com</small>
+          <small><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg> invoice_march.pdf</small>
+          <div class="row"><i>Deny</i><span>Approve</span></div>
+        </div>
+        <div class="float f4" data-speed="0.18">
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <small>“print my boarding pass”</small>
+        </div>
       </div>
-    </div>
-    <div class="orbital" aria-hidden="true">
-      <span class="orbit-label label-a">Runs on your computer</span>
-      <span class="orbit-label label-b">Asks before it acts</span>
-      <span class="orbit-label label-c">Phone · Mac · PC</span>
-      <div class="ring"></div><div class="ring r2"></div><div class="node"></div>
-      <div class="core"><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="says" id="says"><div class="who"><span>You said</span><b>My Mac · online</b></div><p id="says-text">Send me the March electricity bill</p><div class="done" id="says-done">Done · bill_march.pdf sent</div></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<div class="rail" aria-hidden="true"><div class="ticker">
-  <span>Send me the signed lease</span><i>✳</i><span>Print my boarding pass</span><i>✳</i><span>Hey Nova, identify the colour</span><i>✳</i><span>Where is the export button?</span><i>✳</i><span>Chrome on the left, Notes on the right</span><i>✳</i><span>Read this article to me</span><i>✳</i><span>Remind me at 6 pm</span><i>✳</i><span>Where's my phone?</span><i>✳</i>
-  <span>Send me the signed lease</span><i>✳</i><span>Print my boarding pass</span><i>✳</i><span>Hey Nova, identify the colour</span><i>✳</i><span>Where is the export button?</span><i>✳</i><span>Chrome on the left, Notes on the right</span><i>✳</i><span>Read this article to me</span><i>✳</i><span>Remind me at 6 pm</span><i>✳</i><span>Where's my phone?</span><i>✳</i>
-</div></div>
-
-<section class="shell section" id="how">
-  <div class="section-head reveal">
-    <div><div class="micro">01 / How it works</div><h2>Ask once.<br><span class="outline">It handles the rest.</span></h2></div>
-    <p class="headnote">No folder names, no menus to learn. Say it the way you'd say it to a friend sitting at your desk.</p>
-  </div>
-  <div class="steps reveal">
-    <div class="step"><div class="big">01</div><h3>Just ask.</h3><p>Tap the mic and talk, or type. Plain words in any order: “the lease I signed in March”.</p></div>
-    <div class="step"><div class="big">02</div><h3>Your computer looks.</h3><p>The AI on your computer searches file names and what's inside PDFs and documents, in the folders you allowed.</p></div>
-    <div class="step"><div class="big">03</div><h3>It's done.</h3><p>The file lands on your phone, or gets printed or emailed. Emails open in your own Gmail and nothing goes until you tap Send.</p></div>
-  </div>
-  <div class="get-line reveal">Ready? <a href="#download">Install Remote Agent ↗</a><span>·</span><a href="#install">Read the install guide</a></div>
-</section>
-
-<section class="shell section" id="phone" style="padding-top:0">
-  <div class="section-head reveal">
-    <div><div class="micro">02 / From your phone</div><h2>Left your laptop<br>at home? Fine.</h2></div>
-    <p class="headnote">Your phone asks, your computer does the work. Both stay on your own Wi-Fi, and new devices join only with a one-time code.</p>
-  </div>
-  <div class="grid">
-    <article class="cell reveal"><span class="num">01 · Files</span><h3>Get any file</h3><p>Ask for a file by what's in it, not its name. It searches the folders you allowed and sends it to your phone in seconds.</p><span class="say">“Send me the March electricity bill”</span></article>
-    <article class="cell reveal"><span class="num">02 · Print</span><h3>Print from anywhere</h3><p>Any printer brand. If the computer or printer is off, it waits, prints when it's back, then tells you.</p><span class="say">“Print my boarding pass”</span></article>
-    <article class="cell reveal"><span class="num">03 · Email</span><h3>Email in a sentence</h3><p>“Email the Q4 report to Priya.” It finds the file, writes the email in your Gmail, and asks you before sending.</p></article>
-    <article class="cell reveal"><span class="num">04 · Clipboard</span><h3>One clipboard</h3><p>Copy on your phone, paste on your computer. And back again.</p><span class="say">“Copy this link to my Mac”</span></article>
-    <article class="cell reveal"><span class="num">05 · Share</span><h3>Share with whoever's next to you</h3><p>Bring two phones close and both see “Share with Priya's phone?”. Nothing moves until you both tap Yes.</p></article>
-    <article class="cell reveal"><span class="num">06 · Answers</span><h3>Answers from your documents</h3><p>Ask a question and it reads your files to answer it, with the file it used.</p><span class="say">“How much was my water bill?”</span></article>
-    <article class="cell reveal"><span class="num">07 · Photos</span><h3>Find any photo</h3><p>“My passport photo” opens Google Photos' own search, already filled in.</p></article>
-    <article class="cell reveal"><span class="num">08 · Reminders</span><h3>Reminders that pop up</h3><p>Say what and when. At that exact time a notification pops up on your phone or computer, with Snooze and Done.</p></article>
-    <article class="cell reveal"><span class="num">09 · Phone</span><h3>Find your phone</h3><p>Lost it under a cushion? Ask the bubble on your computer and your phone rings loudly for 30 seconds, even on silent.</p></article>
-    <article class="cell reveal"><span class="num">10 · Focus</span><h3>Study mode</h3><p>One tap: Do Not Disturb on your phone and Focus on your Mac, and a cheer when the time is up.</p></article>
-    <article class="cell reveal"><span class="num">11 · Locker</span><h3>My Locker</h3><p>Locker codes, Wi-Fi passwords and private notes that open only with your fingerprint or PIN, encrypted on your phone.</p></article>
-    <article class="cell reveal"><span class="num">12 · Approve</span><h3>You approve everything</h3><p>Every email and print shows exactly what will happen first, and waits for your yes.</p></article>
-  </div>
-  <div class="get-line reveal">Works with Android 7 or later. <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Android.apk">Get the Android app ↗</a></div>
-</section>
-
-<section class="band" id="showme">
-  <div class="shell band-grid reveal">
-    <div>
-      <div class="micro">03 / Show Me</div>
-      <h2>Don't know how?<br><span>It shows you.</span></h2>
-      <p>Press Show Me and say what you're stuck on. It puts a ring around the button you need, right on your screen, and clicks it only if you say yes. Ask it to draw a shape and it appears on the screen or inside your document. Ask for a 3D model and you can turn it with the mouse, or open it in Blender already built.</p>
-      <a class="pill" href="#download">Try it yourself ↗</a>
-    </div>
-    <div>
-      <div class="examples">
-        <div>“How do I save this as a PDF?” <span>Points</span></div>
-        <div>“Draw a circle in the document” <span>Draws</span></div>
-        <div>“Write ‘meeting at 4’ on the screen” <span>Writes</span></div>
-        <div>“Make a cylinder and a cube” <span>Builds</span></div>
-        <div>“Open Blender and build them” <span>Opens</span></div>
+    <!-- ============================================================ marquee -->
+    <section class="marquee" aria-label="Things you can ask">
+      <div class="track">
+        <span>“Send me the signed lease”</span><span>“Print my boarding pass”</span>
+        <span>“Email the March invoice to my accountant”</span><span>“What's the total on the electricity bill?”</span>
+        <span>“Find my passport photo”</span><span>“Copy this link to my Mac”</span>
+        <span aria-hidden="true">“Send me the signed lease”</span><span aria-hidden="true">“Print my boarding pass”</span>
+        <span aria-hidden="true">“Email the March invoice to my accountant”</span><span aria-hidden="true">“What's the total on the electricity bill?”</span>
+        <span aria-hidden="true">“Find my passport photo”</span><span aria-hidden="true">“Copy this link to my Mac”</span>
       </div>
-      <ul class="facts">
-        <li><b>1</b><span><b>Press Show Me</b>, or Option + Space, or say “Hey Nova” if you've switched that on.</span></li>
-        <li><b>2</b><span><b>Say what you need.</b> “Where is Save?”, “add page numbers”, “draw three stars”.</span></li>
-        <li><b>3</b><span><b>Watch it happen.</b> Nothing is clicked unless you say yes.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="shell section" id="computer">
-  <div class="section-head reveal">
-    <div><div class="micro">04 / On your computer</div><h2>A small blue bubble.<br><span class="outline">A lot of help.</span></h2></div>
-    <p class="headnote">The bubble sits on the edge of your screen with two big buttons, Talk and Show Me. Everything else waits under More, or just say its name.</p>
-  </div>
-  <div class="grid">
-    <article class="cell reveal"><span class="tag">New</span><span class="num">01 · Dictation</span><h3>Dictate anywhere</h3><p>Hold the right Option key, talk, let go. Your words are typed wherever your cursor is, with punctuation, and the “um”s and false starts cleaned up. Then say “make it shorter” or “more polite”.</p></article>
-    <article class="cell wide reveal"><span class="tag">New</span><span class="num">02 · Colour</span><h3>Identify any colour</h3><p>Say “Hey Nova, identify the colour” and hold anything up to the camera: a shirt, a paint card, a flower. It names the colour and gives its exact HEX and RGB codes to copy. The picture is only measured on your computer, never saved.</p><span class="note">Needs a camera. It's built into MacBooks and iMacs. On a Mac mini, Mac Studio or any computer used with only a monitor, connect a webcam first.</span></article>
-    <article class="cell reveal"><span class="num">03 · Screen</span><h3>Questions about your screen</h3><p>“Explain this error”, “what does this say?”, “summarise this page”. It reads the text of the window you're using, never pictures of your screen.</p></article>
-    <article class="cell reveal"><span class="num">04 · Find</span><h3>Find on page</h3><p>Can't find a button? Type “sign in” or “where do I download” and it circles it in blue, even when the words on the page are different.</p></article>
-    <article class="cell reveal"><span class="num">05 · Open</span><h3>Open anything</h3><p>Apps and websites, searched for you: Chrome, Safari, YouTube, Amazon, Spotify, Notes and more.</p><span class="say">“Open Chrome and search cricket scores”</span></article>
-    <article class="cell reveal"><span class="tag">New</span><span class="num">06 · Windows</span><h3>Arrange your windows</h3><p>“Chrome on the left and Notes on the right.” Or “focus mode” to hide everything but what you're working on.</p></article>
-    <article class="cell reveal"><span class="tag">New</span><span class="num">07 · Listen</span><h3>Read it to me</h3><p>Reads an article, email or PDF aloud in a warm, natural voice, with pause and skip.</p></article>
-    <article class="cell reveal"><span class="tag">New</span><span class="num">08 · Catch up</span><h3>What did I miss?</h3><p>Back at your desk, it shows the messages, meetings and changes from while you were away.</p></article>
-    <article class="cell reveal"><span class="tag">New</span><span class="num">09 · Follow up</span><h3>Follow-up nudges</h3><p>Promise something in an email (“I'll send it Friday”) and it reminds you on the day, with a draft ready.</p></article>
-    <article class="cell reveal"><span class="tag">New</span><span class="num">10 · Mac care</span><h3>Storage, Wi-Fi, battery</h3><p>Finds big old files (deletes nothing without you), works out whether it's your router, internet or the website, and names the app draining your battery.</p></article>
-    <article class="cell reveal"><span class="num">11 · Calendar</span><h3>Save to Calendar</h3><p>Spots dates and deadlines in the email or chat you're reading and adds them, with a reminder. It also warns you when it's time to leave, using live drive time.</p></article>
-    <article class="cell reveal"><span class="num">12 · Clipboard</span><h3>Clipboard history</h3><p>“What did I copy earlier?” Kept in memory only, never saved, and password managers are skipped.</p></article>
-    <article class="cell reveal"><span class="num">13 · Chess</span><h3>Chess coach</h3><p>On Chess.com or lichess: “what's my best move?” highlights it, and “where did I go wrong?” reviews your game.</p></article>
-    <article class="cell reveal"><span class="num">14 · Notch</span><h3>The notch</h3><p>On Macs with a notch: now playing, live captions with a summary, your phone's messages, timers and alerts.</p></article>
-    <article class="cell reveal"><span class="num">15 · Food</span><h3>Recipe for what you're looking at</h3><p>Looking at a menu, a food app or a cooking video? It spots the dish and gives you the ingredients and steps.</p></article>
-    <article class="cell reveal"><span class="num">16 · Music</span><h3>Music by voice</h3><p>“Pause”, “next song”, “pause on my Mac”. Works with YouTube, Spotify and any other player.</p></article>
-    <article class="cell reveal"><span class="num">17 · Memory</span><h3>It remembers</h3><p>“Remember my bus leaves at 7:40.” Kept only on your computer. Ask what it remembers, or tell it to forget.</p></article>
-    <article class="cell reveal"><span class="num">18 · Voice</span><h3>“Hey Nova”, only if you want it</h3><p>Switch it on under More and just say its name. It's off until you turn it on. Option + Space opens the bubble from any app.</p></article>
-    <article class="cell reveal"><span class="num">19 · Chains</span><h3>Several steps in one sentence</h3><p>“Find my physics notes, summarise them and save it as a note.” It does each step and shows you the result.</p></article>
-    <article class="cell reveal"><span class="num">20 · Ask</span><h3>Ask anything</h3><p>Maths with exact answers, science, how-to. It can also check your battery, change the volume, switch dark mode and lock your Mac, asking first when it matters.</p></article>
-    <article class="cell reveal"><span class="num">21 · Web</span><h3>Find a website</h3><p>Say a company's name and get its official site, matched word for word. For news, scores and weather it searches the web, sending only the search words.</p></article>
-    <article class="cell wide reveal"><span class="num">22 · Chat</span><h3>A real conversation</h3><p>Press Talk once and keep going. It listens for your next sentence, remembers what you said, and keeps the chat like a messaging app. Say “stop” when you're done.</p></article>
-  </div>
-  <div class="get-line reveal">For Mac (macOS 14 or later) and Windows 10 or 11. <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Mac.zip">Get it for Mac ↗</a><a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Windows-Setup.exe">Get it for Windows ↗</a></div>
-</section>
+    <!-- ============================================================ scroll story -->
 
-<section class="band" id="privacy">
-  <div class="shell band-grid reveal">
-    <div>
-      <div class="micro">05 / Privacy</div>
-      <h2>Your files<br>stay <span>yours.</span></h2>
-      <p>The AI runs on your own computer. Your files, chats and screen are never sent to an AI company to be read, there are no ads, and nothing is sent, printed, deleted or clicked without your OK.</p>
-      <a class="pill" href="privacy.html">Read the privacy policy ↗</a>
-    </div>
-    <ul class="facts">
-      <li><b>0</b><span><b>Recordings kept.</b> No screen recording, no stored audio. Your voice becomes words on the device and the sound is thrown away.</span></li>
-      <li><b>1</b><span><b>Place the AI runs: your own computer.</b> Requests, files and screen text never go to an AI company.</span></li>
-      <li><b>2</b><span><b>Your devices only.</b> Phone and computer link with a one-time code, over your own Wi-Fi.</span></li>
-      <li><b>3</b><span><b>Only the folders you choose.</b> Passwords, keys and password managers are always off-limits.</span></li>
-      <li><b>4</b><span><b>Camera only when you ask.</b> For colours, the picture is measured and never saved.</span></li>
-      <li><b>5</b><span><b>Web questions send only the search words,</b> never your files, chats or memories.</span></li>
-    </ul>
-  </div>
-</section>
+    <!-- ============================================================ show me -->
+    <section class="showme" id="showme">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="tag-new">New in 1.1</span> Show Me</p>
+        <h2>Don't know how? <em>It shows you.</em></h2>
+        <p class="lead">Press <b>Show Me</b> and say what you're stuck on. It points at the button you need, right on your
+          screen, and clicks it only if you say yes. Ask it to draw a shape or build a 3D model and it appears in
+          front of you. It can even open Blender with the model already made.</p>
+      </header>
 
-<section class="shell download" id="download">
-  <div class="download-card reveal">
-    <div class="micro">06 / Install</div>
-    <h2>Your computer is<br>one download away.</h2>
-    <p>One download for your computer, with the AI built in, then the app on your phone. About 10 minutes, plus a one-time 5 GB download of the AI's knowledge the first time.</p>
-    <div class="os-row">
-      <a class="os" href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Mac.zip"><b>Mac <span>↗</span></b><small>macOS 14+ · Apple silicon or Intel</small></a>
-      <a class="os" href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Windows-Setup.exe"><b>Windows <span>↗</span></b><small>Windows 10 or 11</small></a>
-      <a class="os" href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Android.apk"><b>Android <span>↗</span></b><small>Android 7 or later</small></a>
-      <div class="os later" aria-disabled="true"><b>iPhone</b><small>Coming later</small></div>
-    </div>
-    <div class="trust">
-      <p><b>What it does:</b> lets your phone ask your computer for things, over your own Wi-Fi. <b>What it never does:</b> show ads, ask for passwords, bank details or OTPs, send your files to any company, or control anyone else's device. <a href="privacy.html">Privacy policy</a></p>
-      <p>It isn't in the App Store or Google Play yet, so your computer and phone show a warning before installing. That's normal for apps from outside the stores. If you weren't expecting this app, or someone asked you to install it, don't. You need 8 GB of memory or more and about 7 GB of free space.</p>
-    </div>
-  </div>
-</section>
+      <div class="demo reveal">
+        <div class="win" data-scene="idle">
+          <div class="win-bar"><i></i><i></i><i></i><span id="win-title">Report.pages</span></div>
+          <div class="win-body" aria-hidden="true">
+            <div class="app-menu"><span class="m-file">File</span><span>Edit</span><span>Insert</span><span>Format</span><span>View</span></div>
+            <div class="dropdown"><span>New</span><span>Open…</span><span>Save</span><span class="ex">Export To</span><span>Print…</span></div>
+            <div class="sub"><span class="pdf">PDF…</span><span>Word…</span><span>EPUB…</span></div>
+            <div class="doc-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <svg class="draw" viewBox="0 0 600 300"></svg>
+            <div class="model"><div class="cyl"></div><div class="cube"></div></div>
+            <div class="blender"><div class="bl-bar"><span>Blender</span><small>show-me-scene.py</small></div>
+              <div class="bl-view"><div class="bl-grid"></div><div class="bl-obj o1"></div><div class="bl-obj o2"></div></div></div>
+            <div class="ring"></div>
+          </div>
+          <div class="mini-panel">
+            <div class="mp-say"><span class="mp-dot"></span><span id="demo-said">Pick an example below</span></div>
+            <div class="mp-answer" id="demo-answer" aria-live="polite">This is a demo of what Show Me does on your Mac.</div>
+          </div>
+        </div>
+        <div class="try" role="group" aria-label="Examples to try">
+          <button type="button" data-demo="pdf">“How do I save this as a PDF?”</button>
+          <button type="button" data-demo="triangle">“Draw a triangle”</button>
+          <button type="button" data-demo="model">“Make a cylinder and a cube”</button>
+          <button type="button" data-demo="blender">“Open Blender and build them”</button>
+        </div>
+      </div>
 
-<section class="shell section" id="install">
-  <div class="section-head reveal">
-    <div><div class="micro">07 / Install guide</div><h2>Step by step.<br><span class="outline">Nothing skipped.</span></h2></div>
-    <p class="headnote">Install it on your computer first, then on your phone. Stuck on a step? The <a href="#faq">questions below</a> cover the usual warnings.</p>
-  </div>
-  <div class="guide reveal">
-    <article id="install-mac">
-      <h3>Mac <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Mac.zip">Download ↗</a></h3>
-      <p class="req">macOS 14 or later · about 7 GB free</p>
-      <ol>
-        <li>Download <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Mac.zip">Remote-Agent-Mac.zip</a> and double-click it. You get a folder called <b>Remote Agent</b>.</li>
-        <li>Double-click <b>Install Remote Agent.command</b>.</li>
-        <li>macOS says it <b>can't check it for malicious software</b>, because the app isn't notarized by Apple yet. If you trust it, open System Settings › Privacy &amp; Security, click <b>Open Anyway</b>, then double-click the installer again.</li>
-        <li>A Terminal window walks you through 5 steps. If Apple's free developer tools are missing, a window asks to install them: click <b>Install</b>, wait, then run the installer again.</li>
-        <li>The AI is built in. The first time, it downloads the AI's knowledge (about 5 GB, once), so leave the window open until it says <b>Done</b>.</li>
-        <li>A short setup window opens: make your login, say which Gmail you use (no password needed), and add your phone number if you like.</li>
-        <li>The blue bubble appears on the right edge of your screen. The first time you use Find on page, click <b>Allow</b> and switch on <b>Remote Agent Bubble</b>.</li>
+      <div class="how3">
+        <article class="reveal"><span class="n">1</span><h3>Press Show Me</h3><p>Or press Option + Space, or say “Hey Nova” if you've switched that on. It keeps listening for your next step until you say “stop”.</p></article>
+        <article class="reveal"><span class="n">2</span><h3>Say what you need</h3><p>“Where is Save?”, “how do I add page numbers?”, “draw three stars”, “make a cone”.</p></article>
+        <article class="reveal"><span class="n">3</span><h3>Watch it happen</h3><p>A ring around the right button, shapes drawn on screen, or models you turn with the mouse. Nothing is clicked unless you say yes.</p></article>
+      </div>
+    </section>
+
+    <section class="story" id="story" data-step="0">
+      <div class="story-pin">
+        <div class="story-text">
+          <p class="eyebrow">How it works</p>
+          <ol class="steps">
+            <li class="step s0">
+              <span class="num">01</span>
+              <h2>Just ask.</h2>
+              <p>Tap the mic and talk, or type. Plain words, no folder names: “the lease I signed in March”.</p>
+            </li>
+            <li class="step s1">
+              <span class="num">02</span>
+              <h2>Your Mac looks.</h2>
+              <p>The AI on your Mac searches file names and what's inside PDFs and documents, in your Mac and iCloud folders.</p>
+            </li>
+            <li class="step s2">
+              <span class="num">03</span>
+              <h2>It's done.</h2>
+              <p>The file lands on your phone, or gets printed or emailed. Emails open in your own Gmail, and nothing goes until you tap Send.</p>
+            </li>
+          </ol>
+          <div class="progress"><span></span></div>
+        </div>
+
+        <div class="story-visual" aria-hidden="true">
+          <div class="phone small">
+            <div class="screen">
+              <div class="topbar"><span class="live"></span> My Mac <small>online</small></div>
+              <div class="state st0">
+                <div class="listen">
+                  <div class="wave big"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <p>“Email the March invoice<br>to my accountant”</p>
+                </div>
+              </div>
+              <div class="state st1">
+                <div class="bubble me">Email the March invoice to my accountant</div>
+                <div class="search">
+                  <div class="hit"><span class="doc">PDF</span> invoice_feb.pdf</div>
+                  <div class="hit on"><span class="doc">PDF</span> invoice_march.pdf</div>
+                  <div class="hit"><span class="doc">DOC</span> march_notes.docx</div>
+                </div>
+              </div>
+              <div class="state st2">
+                <div class="approve">
+                  <b>Send this email?</b>
+                  <small>To: accountant@example.com</small>
+                  <small><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg> invoice_march.pdf</small>
+                  <div class="row"><i>Deny</i><span>Approve</span></div>
+                </div>
+                <div class="bubble bot">Sent <svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ features -->
+    <section class="features" id="features">
+      <header class="section-head reveal">
+        <p class="eyebrow">Everything it can do</p>
+        <h2>One app. <em>Your whole Mac.</em></h2>
+      </header>
+      <div class="bento">
+        <article class="card wide voice reveal">
+          <div class="card-art"><div class="wave big"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <h3>A real conversation</h3>
+          <p>Press Talk once and keep going. After each answer it listens for your next sentence, remembers what you said
+            before, and keeps the chat like a messaging app. Say “stop” when you're done.</p>
+        </article>
+        <article class="card print reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg></span></div>
+          <h3>Print from anywhere</h3>
+          <p>Any brand. If the Mac or printer is off, it waits and prints when it's back, then tells you.</p>
+        </article>
+        <article class="card clip reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg></span></div>
+          <h3>One clipboard</h3>
+          <p>Copy on your phone, paste on your Mac. And back again.</p>
+        </article>
+        <article class="card wide nearby reveal">
+          <div class="card-art radar"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="dot me">You</span><span class="dot peer">Priya</span></div>
+          <h3>Share with whoever's next to you</h3>
+          <p>Bring two phones close and both see “Share with Priya's phone?”. Nothing moves until you both tap Yes.</p>
+        </article>
+        <article class="card wide approve-card reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span></div>
+          <h3>You approve everything</h3>
+          <p>Every email and print shows you exactly what will happen first.</p>
+        </article>
+        <article class="card photos reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span></div>
+          <h3>Find any photo</h3>
+          <p>“My passport photo” opens Google Photos' own search, already filled in.</p>
+        </article>
+      </div>
+      <p class="all-features reveal"><a class="btn ghost big" href="features.html">See all 83 features</a></p>
+    </section>
+
+    <!-- ============================================================ the Mac bubble -->
+    <section class="features bubble-section" id="bubble">
+      <header class="section-head reveal">
+        <p class="eyebrow">On your computer and your phone</p>
+        <h2>Meet Perch. <em>It hides in the notch.</em></h2>
+        <p class="lead">Move your pointer to the top of your Mac's screen and it opens. Move away and it's gone. Click it for
+          two big buttons: <b>Talk</b> for anything, and <b>Show Me</b> when you want to see it. The rest waits under
+          <b>More</b>. On Windows and Android it's a small blue bubble at the edge of the screen. It never records your screen.</p>
+      </header>
+      <div class="panel-shot reveal" aria-label="Perch's panel: Talk, Show Me, a type box and More">
+        <div class="panel-mock perch">
+          <div class="pm-head"><b>Remote Agent</b><span>● Connected</span></div>
+          <div class="pm-hero">
+            <div class="ph talk"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><div><b>Talk</b><small>Ask anything</small></div></div>
+            <div class="ph show"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><div><b>Show Me</b><small>Point &amp; draw</small></div></div>
+          </div>
+          <div class="pm-type">Or type what you want…</div>
+          <div class="pm-more"><span>More</span><span>···</span></div>
+          <div class="pm-grid">
+            <div class="pt"><span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span>Calendar</div>
+            <div class="pt"><span><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></span>Ask</div>
+            <div class="pt"><span><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span>Find on page</div>
+            <div class="pt"><span><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span>Email</div>
+            <div class="pt"><span><svg class="i" aria-hidden="true"><use href="#i-utensils"/></svg></span>Recipe</div>
+            <div class="pt"><span><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span>Locker</div>
+          </div>
+          <div class="pm-chip">…and 8 more under More</div>
+        </div>
+      </div>
+      <div class="bento">
+        <article class="card wide colour-card reveal" id="colour">
+          <div class="card-art"><div class="colour-demo" aria-hidden="true"><span class="cring"></span><span class="cchip"><i></i><b>Teal</b><small>#2A9D8F</small></span></div></div>
+          <h3>Identify any colour</h3>
+          <p>Say <q>Hey Nova, identify the colour</q> and hold anything up to the camera: a shirt, a paint card, a flower.
+            It names the colour and gives its exact HEX and RGB codes to copy. The picture is only measured on your Mac, never saved.
+            <small class="note">Needs a camera: built into MacBooks and iMacs. On a Mac mini, Mac Studio or any computer used with
+            only a monitor, connect a webcam first.</small></p>
+        </article>
+        <article class="card wide reveal">
+          <div class="card-art"><div class="mini-page"><span></span><span></span><span class="target">Sign in</span><span></span></div></div>
+          <h3>Find on page</h3>
+          <p>Can't find a button? Type “sign in”, “price” or “where do I download”. It circles it in blue,
+            and the AI on your Mac works out what you meant even if the words are different.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><div class="say">“open chrome and search cricket scores”</div></div>
+          <h3>Open anything</h3>
+          <p>Opens apps and websites and searches them for you: Chrome, Safari, YouTube, Amazon, Spotify, Notes and more.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span></div>
+          <h3>Save to Calendar</h3>
+          <p>Spots dates and deadlines in the email or chat you're reading and adds them, with a reminder.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span></div>
+          <h3>Find a website</h3>
+          <p>Say a company's name and get its official site, matched word for word.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span></div>
+          <h3>Email in a sentence</h3>
+          <p>“Email the Q4 report to Priya.” It finds the file and asks you before sending.</p>
+        </article>
+        <article class="card wide reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></span></div>
+          <h3>Ask anything</h3>
+          <p>Maths with exact answers, science, history, how-to, or a question about the window you're in.
+            It can also check your battery, change the volume, switch dark mode and lock your Mac, asking first when it matters.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><div class="say">Search recipe for Dal Makhani</div></div>
+          <h3>Recipe for what you're looking at</h3>
+          <p>Looking at a menu, a food app or a cooking video? Perch spots the dish and gives you the ingredients and steps.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><div class="say">“Remind me to submit homework tomorrow at 6pm”</div></div>
+          <h3>Reminders that pop up</h3>
+          <p>Say or type what and when. At that exact time a notification pops up on your phone or Mac, with Snooze and Done.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><div class="say">“Where's my phone?”</div></div>
+          <h3>Find your phone</h3>
+          <p>Lost it under a cushion? Ask Perch on your Mac and your phone rings loudly for 30 seconds, even on silent.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span></div>
+          <h3>Study mode</h3>
+          <p>One tap: Do Not Disturb on your phone and Focus on your Mac, and a cheer when the time is up.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-playpause"/></svg></span></div>
+          <h3>Music by voice</h3>
+          <p>“Pause”, “next song”, “pause on my Mac”. Works with YouTube, Spotify and any other player.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg></span></div>
+          <h3>It remembers</h3>
+          <p>“Remember my bus leaves at 7:40.” Kept only on your Mac. Ask “what do you remember?” or tell it to forget.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></div>
+          <h3>My Locker</h3>
+          <p>Locker codes, Wi-Fi passwords and private notes that open only with your fingerprint or PIN, encrypted on your phone.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><div class="say">Option + Space</div></div>
+          <h3>“Hey Nova”, only if you want it</h3>
+          <p>Switch on Hey Nova under More and just say its name to start talking. It's off until you turn it on. Otherwise
+            the mic is used only when you press Talk or Show Me. Option + Space opens Perch from any app.</p>
+        </article>
+        <article class="card wide reveal">
+          <div class="card-art"><span class="emoji"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span></div>
+          <h3>Several steps in one sentence</h3>
+          <p>“Find my physics notes, summarise them and save it as a note.” It finds the file, reads it, writes the summary
+            and saves it on your Mac, ready to send to your phone.</p>
+        </article>
+      </div>
+      <p class="all-features reveal"><a class="btn ghost big" href="features.html">See all 83 features</a></p>
+    </section>
+
+    <!-- ============================================================ privacy -->
+    <section class="privacy" id="privacy">
+      <div class="slide-word" data-xspeed="-0.35" aria-hidden="true">private · simple · yours · private · simple · yours ·</div>
+      <div class="privacy-inner">
+        <header class="section-head reveal">
+          <p class="eyebrow light">Privacy</p>
+          <h2>Your files stay <em>yours.</em></h2>
+          <p class="lead">Your files are never sent off to be read by someone else's servers,
+            and nothing happens without your OK.</p>
+        </header>
+        <div class="stats">
+          <div class="stat reveal"><b>0</b><span>recordings kept. No screen recording, no stored audio.</span></div>
+          <div class="stat reveal"><b>Only</b><span>the folders you choose. Passwords and keys are always off-limits.</span></div>
+          <div class="stat reveal"><b>Your</b><span>devices only. New ones join with a one-time code.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ setup -->
+    <section class="setup">
+      <header class="section-head reveal">
+        <p class="eyebrow">Set up</p>
+        <h2>Set up in <em>three steps.</em></h2>
+      </header>
+      <ol class="timeline">
+        <li class="reveal"><span>1</span><h3>Install on your Mac</h3><p>Run the installer. It sets up everything, including the AI, and starts by itself from then on.</p></li>
+        <li class="reveal"><span>2</span><h3>Install on your phone</h3><p>Get the Android app. It finds your Mac on the Wi-Fi by itself; log in with the email and password you made on your Mac. No code, no account, no sign-up.</p></li>
+        <li class="reveal"><span>3</span><h3>Ask for anything</h3><p>From your phone, or from Perch on your Mac.</p></li>
       </ol>
-    </article>
-    <article id="install-windows">
-      <h3>Windows <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Windows-Setup.exe">Download ↗</a></h3>
-      <p class="req">Windows 10 or 11 · about 7 GB free</p>
-      <ol>
-        <li>Download <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Windows-Setup.exe">Remote-Agent-Windows-Setup.exe</a> and open it.</li>
-        <li>SmartScreen may say it <b>protected your PC</b>, because the app isn't signed yet. If you trust it, click <b>More info</b>, then <b>Run anyway</b>. No administrator password is needed.</li>
-        <li>When Windows asks about the network, tick <b>Private networks</b> and click <b>Allow</b>, so your phone can find the PC.</li>
-        <li>The setup window opens: make your login, say which Gmail you use, and name your assistant (“Nova” unless you pick another). It also gets the AI ready (about 5 GB, once).</li>
-        <li>The blue bubble appears on the right edge of your screen, and Remote Agent starts by itself whenever you sign in.</li>
-      </ol>
-    </article>
-    <article id="install-android">
-      <h3>Android <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Android.apk">Download ↗</a></h3>
-      <p class="req">Android 7 or later · same Wi-Fi as your computer</p>
-      <ol>
-        <li>On the phone, download <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Android.apk">Remote-Agent-Android.apk</a>. This website version has everything except reading the screen.</li>
-        <li>Open the file and tap <b>Install</b>. Android first asks whether your browser may install apps, as it does for every app from outside Google Play.</li>
-        <li>On a Samsung phone with Auto Blocker on, it won't install. Please don't turn Auto Blocker off for this: wait for the Google Play version instead.</li>
-        <li>Make sure the phone is on the same Wi-Fi as your computer.</li>
-        <li>Open the app. It finds your computer by itself. Log in with the email and password you made there.</li>
-        <li>Try it: tap the mic and say <b>“send me a photo from my Desktop”</b>.</li>
-        <li>For the floating bubble: Settings › Floating bubble, and allow <b>Display over other apps</b>.</li>
-      </ol>
-    </article>
-  </div>
-</section>
+      <p class="fine center reveal"><a href="#install">Full step-by-step install guide ↓</a></p>
+    </section>
 
-<section class="shell section" id="faq" style="padding-top:20px">
-  <div class="faq-cols">
-    <div class="reveal"><div class="micro">08 / Questions</div><h2>Good<br>to know.</h2><div class="get-line"><a href="#download">Install Remote Agent ↗</a></div></div>
-    <div class="faq reveal">
-      <details><summary>Do I need to install anything else?</summary><div class="a">No. The download has everything, including the AI. The first time, it downloads the AI's knowledge (about 5 GB, once), then it works without the internet for anything that stays on your computer.</div></details>
-      <details><summary>Do my files go to an AI company?</summary><div class="a">No. The AI runs on your own computer. Files go straight from your computer to your phone, and nothing is sent to a company's servers to be read. See the <a href="privacy.html">privacy policy</a>.</div></details>
-      <details><summary>Is the microphone always listening?</summary><div class="a">Only if you switch on Hey Nova (it's off until you do). Then your computer listens for the name, turns the sound into words on the computer itself and throws the sound away. Nothing is recorded or sent anywhere, and macOS shows its orange microphone dot while it listens. With Hey Nova off, the mic turns on only when you press Talk or Show Me, or hold the right Option key to dictate.</div></details>
-      <details><summary>Does it record or take pictures of my screen?</summary><div class="a">Never. It reads the text and buttons of the window you're using, the way a screen reader does, only when you ask. It needs no Screen Recording permission.</div></details>
-      <details><summary>Can it send, click or delete things without asking?</summary><div class="a">No. Every email, print and anything that leaves your computer shows you exactly what will happen and waits for your Approve. Locking the computer, quitting apps and clicking buttons also ask first.</div></details>
-      <details><summary>Why can't it identify colours on my computer?</summary><div class="a">It needs a camera. MacBooks and iMacs have one built in. On a Mac mini, Mac Studio or a PC used with only a monitor, connect a webcam (or use an iPhone as a webcam) and it works the same. Webcams adjust colour to the lighting, so daylight gives the most exact result.</div></details>
-      <details><summary>What can Show Me draw and build?</summary><div class="a">Drawings: triangles, squares, rectangles, circles, stars, hearts, arrows, hexagons, pentagons, diamonds and lines in any common colour, on the screen or inside your document. 3D: cubes, spheres, cylinders, cones, pyramids, rings and capsules. Without Blender it shows models in its own window; Blender is free from blender.org and Remote Agent never downloads it for you.</div></details>
-      <details><summary>Why does my computer warn me when I open the installer?</summary><div class="a">Apps from outside the App Store and Microsoft Store aren't checked by Apple or Microsoft, so your computer asks you to confirm. On a Mac use System Settings › Privacy &amp; Security › Open Anyway once; on Windows click More info › Run anyway.</div></details>
-      <details><summary>Why does my phone say “unknown app”?</summary><div class="a">Because it isn't from Google Play yet. Allow your browser to install apps once, as in the install guide. Remote Agent is coming to Google Play too.</div></details>
-      <details><summary>Does the Android app use Accessibility?</summary><div class="a">The version on this website doesn't. Scam apps misuse Accessibility, so phones rightly block downloaded apps that ask for it. Only the Google Play version will use it, for Find on page and Ask about this screen, after Google has reviewed it.</div></details>
-      <details><summary>Is the Locker safe?</summary><div class="a">It's encrypted with a key kept in your phone's secure hardware, and Android only lets the app use that key right after your fingerprint, face or PIN. It never leaves your phone, not even to your computer.</div></details>
-      <details><summary>Does it search the web?</summary><div class="a">When a question needs current facts (news, scores, prices, weather), yes. Only the search words or the place name are sent, to DuckDuckGo or Open-Meteo. Your files, chats and memories never are.</div></details>
-      <details><summary>Are my chats saved?</summary><div class="a">Yes, on your computer only, so you can scroll back like in a messaging app. New chat starts fresh, Past chats opens older ones, and Delete all chats removes them.</div></details>
-      <details><summary>Does my phone need to be on the same Wi-Fi?</summary><div class="a">Yes, for now. Your computer is the server, so phone and computer need to be on the same network.</div></details>
-      <details><summary>How do I remove it?</summary><div class="a">On a Mac, double-click Uninstall Remote Agent.command from the download folder. On Windows, use Settings › Apps. On your phone, uninstall it like any other app. Your own files are never touched.</div></details>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="shell">
-    <div class="foot-grid">
-      <div>
-        <a class="logo" href="#top"><span class="sigil"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span>REMOTE AGENT</a>
-        <p>Your computer, a sentence away. Made by Benevolic, a small company making private AI tools that ask before they act.</p>
-        <a class="arrowbtn" href="#download">Install Remote Agent <span aria-hidden="true">↗</span></a>
+    <!-- ============================================================ download -->
+    <section class="download" id="download">
+      <div class="download-card reveal">
+        <div class="glow" data-speed="-0.1" aria-hidden="true"></div>
+        <h2>Your Mac, <em>a sentence away.</em></h2>
+        <p>Install it on your Mac first (macOS 14 or later), then on your phone (Android 7 or later).</p>
+        <div class="stores">
+          <a class="store" href="#install-mac"><span>Get it for</span>Mac</a>
+          <a class="store" href="#install-windows"><span>Get it for</span>Windows</a>
+          <a class="store" href="#install-android"><span>Get it for</span>Android</a>
+          <a class="store soon" href="#download" data-platform="ios"><span>Coming later</span>iPhone</a>
+        </div>
+        <div class="promise">
+          <p><b>What it does:</b> lets <i>your</i> phone ask <i>your</i> computer for things, over your own Wi-Fi.</p>
+          <p><b>What it never does:</b> no ads. It never asks for passwords, bank
+            details or OTPs, never sends your files to any company, and never controls anyone else's device.
+            <a href="privacy.html">Privacy policy</a></p>
+          <p class="fine">It isn't in the App Store or Google Play yet, so your Mac and phone show a warning before installing.
+            That's normal for apps from outside the stores. If you weren't expecting this app, or someone asked you to
+            install it, don't. The Google Play version is on its way.</p>
+        </div>
       </div>
-      <div><h4>Download</h4><ul>
-        <li><a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Mac.zip">Mac</a></li>
-        <li><a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Windows-Setup.exe">Windows</a></li>
-        <li><a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Android.apk">Android</a></li>
-        <li><a href="#install">Install guide</a></li>
-      </ul></div>
-      <div><h4>Product</h4><ul>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#computer">Features</a></li>
-        <li><a href="#showme">Show Me</a></li>
-        <li><a href="#faq">Questions</a></li>
-      </ul></div>
-      <div><h4>Company</h4><ul>
-        <li><a href="https://benevolic.pages.dev/">Benevolic</a></li>
-        <li><a href="privacy.html">Privacy policy</a></li>
-        <li><a href="#privacy">How we keep it private</a></li>
-      </ul></div>
-    </div>
-    <div class="foot-bottom"><span>© 2026 Benevolic</span><span>remoteagent.pages.dev</span><span>No ads · No tracking</span></div>
-  </div>
-</footer>
+    </section>
+    <!-- ============================================================ install guide -->
+    <section class="guide" id="install">
+      <header class="section-head reveal">
+        <p class="eyebrow">Install guide</p>
+        <h2>Step by step, <em>nothing skipped.</em></h2>
+        <p class="lead">One download for your Mac, everything included. About 10 minutes, plus a one-time 5 GB download of the AI the first time.</p>
+      </header>
+      <div class="guide-grid">
+        <article class="guide-card reveal">
+          <h3 id="install-mac"><span class="os"><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg></span> On your Mac</h3>
+          <ol>
+            <li><b>Download</b> <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Mac.zip">Remote-Agent-Mac.zip</a> and double-click it to unzip.
+              You get a folder called <i>Remote Agent</i>.</li>
+            <li>Double-click <b>Install Remote Agent.command</b>.</li>
+            <li>macOS will say it <i>can't check it for malicious software</i>, because Remote Agent isn't notarized by
+              Apple yet. If you trust it, open <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b>,
+              then double-click the installer again.</li>
+            <li>A Terminal window walks you through 5 steps. If Apple's free developer tools are missing, a window asks to
+              install them: click <b>Install</b>, wait, then run the installer again.</li>
+            <li>The AI is built in. The installer gets it ready by itself; the first time, it downloads the AI's knowledge (about 5 GB, once), so leave the window open until it says <b>Done</b>.</li>
+            <li>A short <b>setup window</b> opens: make your login (name, email, password), say which Gmail you use (no password needed), and add your phone number if you like. Change it any time with the person button in Perch.</li>
+            <li>Perch is ready in the notch: move your pointer to the top middle of your screen. The first time you use <i>Find on page</i>,
+              it asks to read windows: click <b>Allow</b> and switch on <b>Remote Agent Bubble</b>.</li>
+          </ol>
+          <h3 id="install-windows" class="later"><span class="os"><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg></span> On your Windows PC</h3>
+          <ol>
+            <li><b>Download</b> <a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Windows-Setup.exe">Remote-Agent-Windows-Setup.exe</a> and open it.</li>
+            <li>Windows SmartScreen may say it <i>protected your PC</i>, because Remote Agent isn't signed yet. If you trust it, click <b>More info</b>, then <b>Run anyway</b>. No administrator password is needed.</li>
+            <li>When Windows asks whether Remote Agent may use the network, tick <b>Private networks</b> and click <b>Allow</b>, so your phone can find the PC.</li>
+            <li>The <b>setup window</b> opens: make your login, say which Gmail you use, and name your assistant (it's “Nova” unless you pick another name). It also gets the AI ready for you (about 5 GB, once).</li>
+            <li>The blue bubble appears on the right edge of your screen, and Remote Agent starts by itself whenever you sign in.</li>
+          </ol>
+        </article>
+        <article class="guide-card reveal">
+          <h3 id="install-android"><span class="os"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span> On your Android phone</h3>
+          <ol>
+            <li>On the phone, download <b><a href="https://github.com/remote-agent-app/remote-agent-app.github.io/releases/latest/download/Remote-Agent-Android.apk">Remote-Agent-Android.apk</a></b>.
+              This is the website version: everything except reading the screen, so phones can install it from here.</li>
+            <li>Open the file and tap <b>Install</b>. Android first asks whether your browser may install apps, as it does
+              for every app from outside Google Play.</li>
+            <li>On a Samsung phone with <b>Auto Blocker</b> on, it won't install. Please don't turn Auto Blocker off for this:
+              wait for the Google Play version instead.</li>
+            <li>Make sure the phone is on the <b>same Wi-Fi</b> as your Mac or PC.</li>
+            <li>Open the app. It finds your computer by itself. <b>Log in</b> with the email and password you made on it. (Clicking <b>Allow</b> on the computer, or a code, works too.)</li>
+            <li>Try it: tap the mic and say <i>“send me a photo from my Desktop”</i>.</li>
+            <li>For the <b>floating bubble</b>: tap <svg class="i" aria-hidden="true"><use href="#i-gear"/></svg> Settings › <b>Floating bubble</b> and allow <b>Display over other apps</b>.
+              <i>Find on page</i> and <i>Ask about this screen</i> come with the Google Play version.</li>
+          </ol>
+          <h3 class="later"><span class="os"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span> iPhone</h3>
+          <p>An iPhone app is coming later.</p>
+        </article>
+      </div>
+      <div class="needs reveal">
+        <b>You'll need</b>
+        <span>A Mac with macOS 14 (Sonoma) or later, or a PC with Windows 10 or 11</span>
+        <span>About 6 GB free for the AI</span>
+        <span>An Android phone with Android 7 or later</span>
+        <span>Phone and computer on the same Wi-Fi</span>
+      </div>
+    </section>
 
-<a class="arrowbtn dark float-get js-get" href="#download" aria-label="Install Remote Agent">Install <span aria-hidden="true">↗</span></a>
+    <!-- ============================================================ questions -->
+    <section class="faq" id="faq">
+      <header class="section-head reveal">
+        <p class="eyebrow">Questions</p>
+        <h2>Good to <em>know.</em></h2>
+      </header>
+      <div class="faq-list">
+        <details class="reveal"><summary>What is Show Me?</summary>
+          <p>A helper for when you don't know how to do something. Say “how do I save this as a PDF?” and it puts a ring
+            around the menu you need, one step at a time. Ask it to draw a triangle or make a cylinder and it appears
+            on your screen, and it can open Blender with your shapes already built.</p></details>
+        <details class="reveal"><summary>Does Show Me take screenshots of my screen?</summary>
+          <p>No. It reads the names of the buttons and menus in the window you're using, the way a screen reader does,
+            and only when you ask. It needs no Screen Recording permission, and nothing leaves your Mac.</p></details>
+        <details class="reveal"><summary>Can Show Me click things for me?</summary>
+          <p>Only if you say yes. It shows you the button first and asks <b>Click it?</b>. Say no and it just leaves the ring there.</p></details>
+        <details class="reveal"><summary>Do I need Blender?</summary>
+          <p>Only to build shapes inside Blender. Without it, Show Me shows the 3D models in its own small window,
+            which you can turn with the mouse. Blender is free from blender.org, and Remote Agent never downloads it for you.</p></details>
+        <details class="reveal"><summary>What can it draw and build?</summary>
+          <p>Drawings: triangles, squares, rectangles, circles, stars, hearts, arrows, hexagons, pentagons, diamonds and lines,
+            in any common colour. 3D: cubes, spheres, cylinders, cones, pyramids, rings and capsules.</p></details>
+        <details class="reveal"><summary>Do my files go to an AI company?</summary>
+          <p>No. Your files go straight from your Mac to your phone. Nothing is sent to a
+            company's servers to be read. See the <a href="privacy.html">privacy policy</a>.</p></details>
+        <details class="reveal"><summary>Why does my Mac warn me when I open the installer?</summary>
+          <p>Apps from outside the App Store aren't checked by Apple, so macOS asks you to confirm. Use
+            <b>System Settings › Privacy &amp; Security › Open Anyway</b> once, and it won't ask again.</p></details>
+        <details class="reveal"><summary>Why does my phone say “unknown app”?</summary>
+          <p>Because it isn't from Google Play yet. Allow your browser to install apps once, as in the install guide.
+            Remote Agent is coming to Google Play too.</p></details>
+        <details class="reveal"><summary>Can it send or delete things without asking?</summary>
+          <p>No. Every email, print and anything that leaves your Mac shows you exactly what will happen and waits for your
+            <b>Approve</b>. Locking the Mac, quitting apps and clicking buttons also ask first.</p></details>
+        <details class="reveal"><summary>Does Perch record my screen?</summary>
+          <p>Never. It reads the text and buttons of the window you're using, like a screen reader does, only when you ask.
+            It needs no Screen Recording permission.</p></details>
+        <details class="reveal"><summary>Does the Android app use Accessibility?</summary>
+          <p>The version on this website doesn't. Scam apps misuse Accessibility, so phones rightly block downloaded apps
+            that ask for it. Only the Google Play version will use it, for <i>Find on page</i> and
+            <i>Ask about this screen</i>, after Google has reviewed it. It will read only when you use those, record
+            nothing, and you can switch it off any time.</p></details>
+        <details class="reveal"><summary>Is the Locker safe?</summary>
+          <p>It's encrypted with a key kept in your phone's secure hardware, and Android only lets the app use that key right
+            after your fingerprint, face or PIN. It never leaves your phone, not even to your Mac.</p></details>
+        <details class="reveal"><summary>Is the microphone always listening?</summary>
+          <p>Only if you switch on <b>Hey Nova</b> (it's off until you do). Then your Mac listens for the name, turns
+            the sound into words on the Mac itself and throws them away. Nothing is recorded or sent anywhere, and macOS
+            shows its orange microphone dot while it listens. With Hey Nova off, the mic turns on only when you press
+            Talk or Show Me, and goes off when you say “stop” or the conversation goes quiet.</p></details>
+        <details class="reveal"><summary>Does it search the web?</summary>
+          <p>When a question needs current facts (news, scores, prices, weather), yes. Only the search words or the place
+            name are sent, to DuckDuckGo, Wikipedia or Open-Meteo. Your files, chats and memories never are.</p></details>
+        <details class="reveal"><summary>Are my chats saved?</summary>
+          <p>Yes, on your Mac only, so you can scroll back like in a messaging app. <b>New chat</b> starts fresh,
+            <b>Past chats</b> opens older ones, and <b>Delete all chats</b> removes them.</p></details>
+        <details class="reveal"><summary>Does my phone need to be on the same Wi-Fi?</summary>
+          <p>Yes, for now. Your Mac is the server, so phone and Mac need to be on the same network.</p></details>
+        <details class="reveal"><summary>How do I remove it?</summary>
+          <p>On your Mac, double-click <b>Uninstall Remote Agent.command</b> from the download folder. On your phone,
+            uninstall it like any other app. Your own files are never touched.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="brand"><img src="icon.svg" alt="" width="20" height="20"> Remote Agent</span>
+    <a class="made-by" href="https://benevolic.pages.dev/"><img src="benevolic.svg" alt="" width="18" height="18"> Made by Benevolic</a>
+    <span>© 2026 Benevolic</span>
+    <a href="features.html">All features</a>
+    <a href="#install">Install guide</a>
+    <a href="privacy.html">Privacy policy</a>
+  </footer>
 </body>
 </html>
