@@ -6,7 +6,7 @@
   const count = document.getElementById('fcount');
   const buttons = Array.from(document.querySelectorAll('.fdev button'));
   let dev = '';
-  const text = new Map(items.map((i) => [i, (i.closest('.fgroup').querySelector('h2').textContent + ' ' + i.querySelector('h3').textContent + ' ' + i.querySelector('p').textContent + ' ' + (i.querySelector('q')?.textContent || '')).toLowerCase()]));
+  const text = new Map(items.map((i) => [i, (i.closest('.fgroup').querySelector('h2').textContent + ' ' + i.querySelector('h3').textContent + ' ' + Array.from(i.querySelectorAll('p')).map((p) => p.textContent).join(' ')).toLowerCase()]));
   function show() {
     const words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
     let n = 0;
